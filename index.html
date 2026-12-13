@@ -99,6 +99,7 @@ table.tb{width:100%;border-collapse:collapse}
 .rank .pos{font-family:Manrope;font-weight:800;width:28px;color:var(--muted)}
 .rank li:nth-child(1) .pos{color:#D4A017}.rank li:nth-child(2) .pos{color:#8A94A6}.rank li:nth-child(3) .pos{color:#B87333}
 .rank .nm{flex:1;font-weight:600}
+footer a{color:var(--navy);font-weight:600}
 footer{padding:32px 0 100px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);background:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
@@ -202,6 +203,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>Captação com Representação Exclusiva (CRE)</b>.</p>
       <div class="big" id="refPts2">400 <small>pts</small></div>
       <p style="margin-top:2px">quando a pessoa que você indicou assinar o <b>contrato de corretor associado</b>.</p>
+      <div class="big" id="refPts3">400 <small>pts</small></div>
+      <p style="margin-top:2px">quando o <b>comprador</b> que você indicou concluir a compra do imóvel.</p>
       <div class="row" style="margin-top:14px"><button class="btn red" data-open="signup">Quero participar</button></div>
     </div>
     <div class="card rank">
@@ -251,8 +254,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <footer>
   <div class="wrap">
-    <div><b>TURBINA MAX 2.0</b> — Engajamento que gera recompensas.<br>Regulamento vigente atualizado em 13 de dezembro de 2026. Cada agência participante faz a aprovação dos pontos da sua equipe.</div>
-    <div>Criado por Rodolfo Maggessi<br>Pontos não são convertidos em dinheiro: são trocados por prêmios e benefícios de parceiros.</div>
+    <div><b>TURBINA MAX 2.0</b> · Programa de pontos.<br>Regulamento vigente atualizado em 13 de dezembro de 2026. Cada agência participante faz a aprovação dos pontos da sua equipe.</div>
+    <div>Pontos não são convertidos em dinheiro: são trocados por prêmios e benefícios de parceiros.<br><a href="sobre.html">Sobre</a> · <a href="sobre.html#resgate">Política de resgate</a> · <a href="sobre.html#privacidade">Política de privacidade</a></div>
   </div>
 </footer>
 
@@ -424,11 +427,13 @@ async function loadPublic(){
   const ind = pub.indicacoes || [];
   if (ind[0]) $('#refPts1').innerHTML = `${fmt(ind[0].pontos)} <small>pts</small>`;
   if (ind[1]) $('#refPts2').innerHTML = `${fmt(ind[1].pontos)} <small>pts</small>`;
+  const comp = ind.find(i => i.codigo === 'indicacao_comprador');
+  if (comp) $('#refPts3').innerHTML = `${fmt(comp.pontos)} <small>pts</small>`;
   const deal = ind.find(i => i.codigo === 'negocio_fechado');
   if (deal) $('#dealPts').innerHTML = `${fmt(deal.pontos)} <small>pts</small>`;
   if (!deal || !pub.agencia.whatsapp) $('#dealSec').classList.add('hidden');
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
-  $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr><td>${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
+  $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr><td>${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer') $('#agencyCard').classList.add('hidden');
 }
@@ -526,12 +531,12 @@ function render(){
   }
 
   if (tab === 'indicar') {
-    const p1 = me.indicacoes.find(i=>i.codigo==='indicacao_cliente')?.pontos ?? 400, p2 = me.indicacoes.find(i=>i.codigo==='indicacao_profissional')?.pontos ?? 400, pDeal = me.indicacoes.find(i=>i.codigo==='negocio_fechado')?.pontos;
+    const p1 = me.indicacoes.find(i=>i.codigo==='indicacao_cliente')?.pontos ?? 400, p2 = me.indicacoes.find(i=>i.codigo==='indicacao_profissional')?.pontos ?? 400, pDeal = me.indicacoes.find(i=>i.codigo==='negocio_fechado')?.pontos, p3 = me.indicacoes.find(i=>i.codigo==='indicacao_comprador')?.pontos ?? 400;
     v.innerHTML = `<div class="card" style="max-width:640px">
       <h3 style="font-size:20px">Indicar alguém</h3>
-      <p class="hint">Os pontos ficam pendentes e são efetivados quando o contrato for assinado.</p>
+      <p class="hint">Os pontos ficam pendentes e são efetivados quando o contrato for assinado (captação, compra ou contrato de associado).</p>
       <label class="f">Tipo de indicação</label>
-      <div class="seg" id="inKind"><button data-k="proprietario" class="on">Proprietário · ${p1} pts</button><button data-k="profissional">Futuro corretor · ${p2} pts</button></div>
+      <div class="seg" id="inKind"><button data-k="proprietario" class="on">Proprietário · ${p1} pts</button><button data-k="comprador">Comprador · ${p3} pts</button><button data-k="profissional">Futuro corretor · ${p2} pts</button></div>
       <label class="f" for="inName">Nome da pessoa</label><input class="in" id="inName">
       <label class="f" for="inPhone">Celular com DDD</label><input class="in" id="inPhone" inputmode="tel" placeholder="(21) 99999-9999">
       <label class="f" for="inDet" id="inDetL">Imóvel (bairro, tipo, venda ou aluguel)</label><textarea class="in" id="inDet"></textarea>
@@ -547,7 +552,7 @@ function render(){
       <div id="dlMsg"></div>
       <button class="btn primary" style="margin-top:16px" id="dlGo">Informar negócio</button></div>` : ''}`;
     let kind='proprietario';
-    $('#inKind').onclick = (e) => { const b=e.target.closest('button'); if(!b) return; kind=b.dataset.k; [...$('#inKind').children].forEach(x=>x.classList.toggle('on',x===b)); $('#inDetL').textContent = kind==='proprietario' ? 'Imóvel (bairro, tipo, venda ou aluguel)' : 'Sobre a pessoa (experiência, região)'; };
+    $('#inKind').onclick = (e) => { const b=e.target.closest('button'); if(!b) return; kind=b.dataset.k; [...$('#inKind').children].forEach(x=>x.classList.toggle('on',x===b)); $('#inDetL').textContent = kind==='proprietario' ? 'Imóvel (bairro, tipo, venda ou aluguel)' : kind==='comprador' ? 'O que a pessoa procura (bairro, tipo, faixa de valor)' : 'Sobre a pessoa (experiência, região)'; };
     maskPhone($('#inPhone'));
     $('#inGo').onclick = async () => {
       $('#inGo').disabled=true;
@@ -625,10 +630,10 @@ function render(){
 let gTab = 'fila';
 function renderGestao(){
   const v = $('#view');
-  const sub = [['fila','Fila de aprovação'],['resgates','Resgates'],['membros','Participantes']]; if (me.perfil.super_gestor) sub.push(['agencias','Agências']);
+  const sub = [['fila','Fila de aprovação'],['campeoes','Campeões'],['resgates','Resgates'],['membros','Participantes']]; if (me.perfil.super_gestor) sub.push(['agencias','Agências']);
   v.innerHTML = `<div class="seg" style="max-width:520px;margin-bottom:16px" id="gSeg">${sub.map(([k,l])=>`<button data-g="${k}" class="${k===gTab?'on':''}">${l}</button>`).join('')}</div><div id="gBody" class="card"><div class="empty">Carregando…</div></div>`;
   $('#gSeg').onclick = (e) => { const b=e.target.closest('button'); if(!b) return; gTab=b.dataset.g; renderGestao(); };
-  if (gTab === 'fila') loadFila(); if (gTab === 'resgates') loadResgates(); if (gTab === 'membros') loadMembros(); if (gTab === 'agencias') loadAgencias();
+  if (gTab === 'fila') loadFila(); if (gTab === 'resgates') loadResgates(); if (gTab === 'campeoes') loadCampeoes(); if (gTab === 'membros') loadMembros(); if (gTab === 'agencias') loadAgencias();
 }
 
 async function loadFila(){
@@ -649,6 +654,26 @@ async function loadFila(){
     b.disabled = true;
     const r = await api('/gestao/decidir', { body:{ numero:Number(it.dataset.id), aprovar:approve, observacao:$('[data-note]', it).value } });
     toast(r.ok ? r.resultado.join(' ') : errMsg(r.erro)); loadFila(); refreshMe();
+  };
+}
+
+async function loadCampeoes(){
+  const r = await api('/gestao/membros'); const el=$('#gBody'); if(!el) return;
+  if (!r.ok) { el.innerHTML = `<div class="msg err">${esc(errMsg(r.erro))}</div>`; return; }
+  const cor = r.membros.filter(m => m.tipo==='corretor' && m.status==='ativo').sort((a,b)=>a.nome.localeCompare(b.nome));
+  const acs = me.acoes_gestao || [];
+  el.innerHTML = `<h3 style="font-size:18px">Lançar campeão</h3><p class="hint">Os pontos entram na hora e o corretor é avisado no WhatsApp. Também dá para lançar pelo WhatsApp: <b>campeao captacao 21999998888</b>.</p>
+    <label class="f" for="cpAc">Premiação</label><select class="in" id="cpAc">${acs.map(a=>`<option value="${esc(a.codigo)}">${esc(a.nome)} · ${a.pontos} pts</option>`).join('')}</select>
+    <label class="f" for="cpMb">Corretor</label><select class="in" id="cpMb"><option value="">Escolha…</option>${cor.map(m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('')}</select>
+    <label class="f" for="cpDt">Detalhe <span class="hint">(período, resultado)</span></label><input class="in" id="cpDt" placeholder="ex.: semana 07 a 13/12 · 4 estudos apresentados">
+    <div id="cpMsg"></div><button class="btn primary" style="margin-top:16px" id="cpGo">Lançar pontos</button>`;
+  $('#cpGo').onclick = async () => {
+    if (!$('#cpMb').value) { $('#cpMsg').innerHTML = '<div class="msg err">Escolha o corretor.</div>'; return; }
+    $('#cpGo').disabled = true;
+    const r2 = await api('/gestao/lancar', { body:{ membro:$('#cpMb').value, acao:$('#cpAc').value, detalhe:$('#cpDt').value } });
+    $('#cpGo').disabled = false;
+    $('#cpMsg').innerHTML = `<div class="msg ${r2.ok?'ok':'err'}">${esc(r2.resultado || errMsg(r2.erro))}</div>`;
+    if (r2.ok) $('#cpDt').value = '';
   };
 }
 
