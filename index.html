@@ -170,10 +170,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="wrap">
       <div>
         <h1>Cada ação vale ponto.<br><em>Cada ponto vira prêmio.</em></h1>
-        <p class="lead">O programa de pontos da <b id="agName">REMAX Influencer</b>. Corretores, clientes e parceiros acumulam pontos, acompanham o saldo pelo site ou pela <b>MaxIA</b> no WhatsApp e trocam por prêmios.</p>
+        <p class="lead">O programa de pontos para imobiliárias e franquias<span id="agLine"></span>. Corretores, clientes e parceiros acumulam pontos, acompanham o saldo pelo site ou pelo WhatsApp e trocam por prêmios de parceiros.</p>
         <div class="ctas">
           <button class="btn primary" data-open="login">Ver meu saldo</button>
-          <a class="btn wa" id="ctaWa" target="_blank" rel="noopener">Indicar pelo WhatsApp</a>
+          <a class="btn wa" id="ctaWa" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Quero%20indicar%20algu%C3%A9m%20no%20TURBINA%20MAX.">Indicar pelo WhatsApp</a>
         </div>
       </div>
       <img class="logo" src="logo-2.jpg" alt="TURBINA MAX 2.0">
@@ -195,7 +195,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <h3>Indique e ganhe</h3>
       <p>Para clientes, parceiros e amigos da casa.</p>
       <div class="big" id="refPts1">400 <small>pts</small></div>
-      <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>captação exclusiva (CRE)</b>.</p>
+      <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>Captação com Representação Exclusiva (CRE)</b>.</p>
       <div class="big" id="refPts2">400 <small>pts</small></div>
       <p style="margin-top:2px">quando a pessoa que você indicou assinar o <b>contrato de corretor associado</b>.</p>
       <div class="row" style="margin-top:14px"><button class="btn red" data-open="signup">Quero participar</button></div>
@@ -236,8 +236,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <footer>
   <div class="wrap">
-    <div><b>TURBINA MAX 2.0</b> — Engajamento que gera recompensas.<br>Regulamento vigente atualizado em 13 de dezembro de 2026.</div>
-    <div>REMAX Influencer · Maggessi Consultoria Imobiliária Ltda · CRECI CJ 8156<br>Av. Dom Hélder Câmara, 10295A, Cascadura, Rio de Janeiro</div>
+    <div><b>TURBINA MAX 2.0</b> — Engajamento que gera recompensas.<br>Regulamento vigente atualizado em 13 de dezembro de 2026. Cada agência participante faz a aprovação dos pontos da sua equipe.</div>
+    <div>Criado por Rodolfo Maggessi<br>Pontos não são convertidos em dinheiro: são trocados por prêmios e benefícios de parceiros.</div>
   </div>
 </footer>
 
@@ -266,7 +266,7 @@ const ERR = {
   arquivo_grande:'Arquivo grande demais (máx. 4 MB).', formato_invalido:'Envie foto (JPG/PNG) ou PDF.', faltam_dados:'Preencha nome e celular com DDD.',
   sem_autorizacao:'Confirme que a pessoa aceita receber o contato.', autoindicacao:'Você não pode indicar a si mesmo.', ja_indicado:'Essa pessoa já foi indicada e está em atendimento.',
   cadastro_pendente:'Seu cadastro está aguardando aprovação da gestão.', aceite_obrigatorio:'É preciso aceitar os termos para participar.', agencia_indisponivel:'Esta agência ainda não está ativa.',
-  sessao_expirada:'Sua sessão expirou. Entre de novo.', email_invalido:'E-mail inválido.', dados_invalidos:'Confira os dados.', erro_interno:'Algo deu errado. Tente de novo.'
+  sessao_expirada:'Sua sessão expirou. Entre de novo.', email_invalido:'E-mail inválido.', dados_invalidos:'Confira os dados.', erro_interno:'Algo deu errado. Tente de novo.', sem_conexao:'Não consegui falar com o servidor. Confira sua internet e tente de novo.', acesso_bloqueado:'Seu acesso está bloqueado. Fale com a gestão da sua agência.', agencia_nao_encontrada:'Agência não encontrada.'
 };
 const errMsg = (e) => ERR[e] || 'Algo deu errado. Tente de novo.';
 
@@ -341,26 +341,33 @@ function codeModal(celular, note=''){
   $('#cdCode').addEventListener('input', e => { if (e.target.value.replace(/\D/g,'').length===6) go(); });
 }
 
+const PERFIS = [
+  ['cliente','Cliente (compro ou alugo imóvel)'],
+  ['cliente','Proprietário de imóvel'],
+  ['corretor','Corretor de imóveis'],
+  ['parceiro','Correspondente bancário'],
+  ['parceiro','Despachante'],
+  ['parceiro','Advogado'],
+  ['parceiro','Arquiteto, engenheiro ou construtor'],
+  ['parceiro','Outro profissional do mercado imobiliário'],
+  ['outro','Amigo da casa / outro'],
+];
 function signupModal(){
-  openModal(`<h3>Participar do TURBINA MAX</h3>
-    <p class="hint">${esc(pub?.agencia?.nome || 'REMAX Influencer')}</p>
-    <label class="f">Eu sou</label>
-    <div class="seg" id="suKind">
-      <button data-k="cliente" class="on">Cliente</button><button data-k="parceiro">Parceiro</button><button data-k="corretor">Corretor</button><button data-k="outro">Outro</button>
-    </div>
+  const agLabel = params.get('agencia') && pub?.agencia?.nome ? `<p class="hint">${esc(pub.agencia.nome)}</p>` : '';
+  openModal(`<h3>Participar do TURBINA MAX</h3>${agLabel}
     <label class="f" for="suName">Nome completo</label><input class="in" id="suName" autocomplete="name">
     <label class="f" for="suPhone">Celular com DDD (WhatsApp)</label><input class="in" id="suPhone" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999">
-    <div id="suCompanyWrap" class="hidden"><label class="f" for="suCompany">Empresa</label><input class="in" id="suCompany" placeholder="Ex.: correspondente bancário, despachante"></div>
     <label class="f" for="suEmail">E-mail <span class="hint">(opcional)</span></label><input class="in" id="suEmail" type="email" autocomplete="email">
+    <label class="f hint" for="suPerfil" style="font-weight:500">Como você se identifica?</label>
+    <select class="in" id="suPerfil" style="padding:9px 12px;font-size:14px;color:var(--muted)">${PERFIS.map((p,i)=>`<option value="${i}">${esc(p[1])}</option>`).join('')}</select>
     <label class="check"><input type="checkbox" id="suOk"><span>Aceito participar do TURBINA MAX e autorizo o uso dos meus dados para o programa e o contato pelo WhatsApp, conforme a LGPD.</span></label>
     <div id="suMsg"></div>
     <button class="btn primary" style="width:100%;margin-top:16px" id="suGo">Cadastrar</button>`);
-  let kind='cliente';
-  $('#suKind').onclick = (e) => { const b=e.target.closest('button'); if(!b) return; kind=b.dataset.k; [...$('#suKind').children].forEach(x=>x.classList.toggle('on',x===b)); $('#suCompanyWrap').classList.toggle('hidden', kind!=='parceiro'); };
   maskPhone($('#suPhone'));
   $('#suGo').onclick = async () => {
     const celular = $('#suPhone').value;
-    const body = { agencia: agencySlug, tipo: kind, nome: $('#suName').value, celular, empresa: $('#suCompany').value, email: $('#suEmail').value, aceite: $('#suOk').checked };
+    const perfil = PERFIS[Number($('#suPerfil').value)] || PERFIS[0];
+    const body = { agencia: agencySlug, tipo: perfil[0], nome: $('#suName').value, celular, empresa: perfil[1], email: $('#suEmail').value, aceite: $('#suOk').checked };
     $('#suGo').disabled = true;
     const r = await api('/auth/signup', { body });
     $('#suGo').disabled = false;
@@ -396,7 +403,7 @@ function agencyModal(){
 async function loadPublic(){
   pub = await api('/public?agencia=' + encodeURIComponent(agencySlug));
   if (!pub.ok) { if (agencySlug !== 'remax-influencer') { agencySlug='remax-influencer'; LS.set('tm_agencia', agencySlug); return loadPublic(); } return; }
-  $('#agName').textContent = pub.agencia.nome;
+  if (params.get('agencia')) $('#agLine').textContent = ' · ' + pub.agencia.nome;
   $('#ctaWa').href = waLink('Oi, Maxia! Quero indicar alguém no TURBINA MAX.');
   if (!pub.agencia.whatsapp) $('#ctaWa').classList.add('hidden');
   const ind = pub.indicacoes || [];
@@ -530,7 +537,7 @@ function render(){
     api('/catalogo').then(r => {
       const el=$('#cat'); if(!el) return;
       el.innerHTML = (r.itens||[]).length ? `<div class="grid3" style="margin-top:12px">${r.itens.map(i => `<div class="card">${i.imagem?`<img src="${esc(i.imagem)}" alt="" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover">`:''}<h3 style="font-size:17px;margin-top:10px">${esc(i.titulo)}</h3><p class="mini">${esc(i.descricao||'')}</p><div class="pts">${fmt(i.pontos)} pts</div></div>`).join('')}</div>`
-        : `<div class="empty"><div style="font-size:40px">🎁</div><b>Catálogo em preparação</b><br>Vale-presentes e brindes chegam em breve. Continue acumulando: seus pontos não expiram nesta temporada.</div>`;
+        : `<div class="empty"><div style="font-size:40px">🎁</div><b>Catálogo em preparação</b><br>Vale-presentes, produtos, experiências e benefícios de parceiros chegam em breve. Pontos não são trocados por dinheiro. Continue acumulando!</div>`;
     });
   }
 
@@ -545,7 +552,7 @@ function render(){
       <label class="f" for="pfEmail">E-mail</label><input class="in" id="pfEmail" type="email" value="${esc(p.email||'')}">
       <div class="grid2" style="gap:12px"><div><label class="f" for="pfCity">Cidade</label><input class="in" id="pfCity" value="${esc(p.cidade||'')}"></div><div><label class="f" for="pfNb">Bairro</label><input class="in" id="pfNb" value="${esc(p.bairro||'')}"></div></div>
       <div class="grid2" style="gap:12px"><div><label class="f" for="pfIg">Instagram</label><input class="in" id="pfIg" placeholder="@seuperfil" value="${esc(p.instagram?'@'+p.instagram:'')}"></div><div><label class="f" for="pfBd">Aniversário</label><input class="in" id="pfBd" type="date" value="${esc(p.nascimento||'')}"></div></div>
-      ${p.tipo!=='cliente'?`<label class="f" for="pfCo">Empresa</label><input class="in" id="pfCo" value="${esc(p.empresa||'')}">`:''}
+      <label class="f" for="pfCo">Como você se identifica</label><input class="in" id="pfCo" value="${esc(p.empresa||'')}">
       <label class="f" for="pfBio">Sobre você</label><textarea class="in" id="pfBio" maxlength="280">${esc(p.bio||'')}</textarea>
       <div id="pfMsg"></div>
       <div class="row" style="margin-top:16px"><button class="btn primary" id="pfSave">Salvar</button><button class="btn ghost" id="pfOut">Sair</button></div></div>`;
