@@ -283,6 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <h2>Tabela de pontos dos corretores</h2>
     <p class="sub">Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
     <div class="card"><table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table></div>
+    <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost hidden" id="ptMore" type="button">Ver mais</button></div>
   </div></section>
 
   <section class="s" style="padding-top:0" id="catSec"><div class="wrap">
@@ -540,7 +541,8 @@ async function loadPublic(){
   if (deal) $('#dealPts').innerHTML = `${fmt(deal.pontos)} <small>pts</small>`;
   if (!deal || !pub.agencia.whatsapp) $('#dealSec').classList.add('hidden');
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
-  $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
+  $('#pointsTable').innerHTML = (pub.acoes||[]).map((a,i) => `<tr class="${i>=5?'ptx hidden':''}"${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
+  { const extra = document.querySelectorAll('#pointsTable tr.ptx'); const mb = $('#ptMore'); mb.classList.toggle('hidden', !extra.length); mb.textContent = `Ver mais (${extra.length})`; mb.dataset.open = ''; mb.onclick = () => { const open = mb.dataset.open === '1'; extra.forEach(r => r.classList.toggle('hidden', open)); mb.dataset.open = open ? '' : '1'; mb.textContent = open ? `Ver mais (${extra.length})` : 'Ver menos'; }; }
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer') { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
   renderCatalogo();
