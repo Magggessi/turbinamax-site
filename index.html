@@ -295,7 +295,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <h2>Troque seus pontos</h2>
     <p class="sub">Catálogo de prêmios com itens da REMAX Store e do material gráfico da imobiliária, já convertidos em pontos do programa. Uniformes, material gráfico e pins da REMAX são exclusivos para corretores; os demais itens valem para clientes, parceiros e amigos. Pontos não são trocados por dinheiro.</p>
     <div class="cat-grid" id="catGrid"></div>
-    <p class="mini" style="margin-top:14px">Fotos da REMAX Store e imagens ilustrativas no material gráfico. A disponibilidade depende de estoque e a equipe combina a entrega ou a retirada com você. Os itens da REMAX Store seguem os preços do site da loja em 14/12/2026 e o material gráfico inclui o frete do pedido; a pontuação pode ser ajustada a qualquer momento. Valores em pontos são referências do catálogo e não têm valor em dinheiro.</p>
+    <p class="mini" style="margin-top:14px">Fotos da REMAX Store e imagens ilustrativas no material gráfico. A disponibilidade depende de estoque e a equipe combina a entrega ou a retirada com você. Os itens da REMAX Store seguem os preços do site da loja em 14/12/2026 mais R$ 40 de frete Sedex e o material gráfico inclui o frete do pedido; a pontuação pode ser ajustada a qualquer momento. Valores em pontos são referências do catálogo e não têm valor em dinheiro.</p>
     <div class="row" style="margin-top:10px"><a class="btn ghost" href="https://www.remaxstore.com.br/produtos" target="_blank" rel="noopener">Ver a loja completa</a></div>
   </div></section>
 
@@ -489,20 +489,20 @@ function agencyModal(){
 // ---------- catálogo de troca (REMAX Store + material gráfico) ----------
 const STORE='https://www.remaxstore.com.br';
 const CATALOGO = [
-  {b:1,t:'store',ic:'camiseta',img:'img/camiseta.webp',n:'Camiseta REMAX (Mônaco, Toronto, Austin ou Inspirar Vidas)',p:1350,u:'/produto/camiseta-monaco-off-white-unissex-676',nt:'Várias cores e modelos na loja'},
-  {b:1,t:'store',ic:'polo',img:'img/polo-marrocos.webp',n:'Polo Marrocos ou Veneza',p:2550,u:'/produto/polo-marrocos-bege-feminina-remax-671',nt:'Masculina e feminina'},
-  {b:1,t:'store',ic:'polo',img:'img/polo-florenca.webp',n:'Polo Florença, Bariloche ou Puerto Madero',p:3150,u:'/produto/polo-florenca-masculina-preta-remax-673',nt:'Masculina e feminina'},
-  {b:1,t:'store',ic:'camisa',img:'img/camisa-feminina.webp',n:'Camisa social feminina Victoria City ou Chelsea',p:4150,u:'/produto/camisa-feminina-victoria-city-azul-marinho-remax-654'},
-  {b:1,t:'store',ic:'camisa',img:'img/camisa-holanda.webp',n:'Camisa social masculina Holanda',p:5950,u:'/produto/camisa-social-masculina-holanda-preta-remax-656'},
-  {t:'store',ic:'caneta',img:'img/caneta.webp',n:'Caneta REMAX San Diego',p:200,u:'/produto/caneta-remax-san-diego-preta-unitaria-237'},
-  {t:'store',ic:'sacola',img:'img/sacola-pequena.webp',n:'Sacola personalizada REMAX (pequena)',p:100,u:'/produto/sacola-personalizada-remax-pequena-29cmx25cm-397'},
-  {t:'store',ic:'sacola',img:'img/sacola-grande.webp',n:'Sacola personalizada REMAX (grande)',p:150,u:'/produto/sacola-personalizada-remax-grande-42cm-x-36cm-362'},
-  {t:'store',ic:'chaveiro',img:'img/chaveiro.webp',n:'Kit chaveiro balão (5 unidades)',p:1550,u:'/produto/kit-chaveiro-balao-5-unidades-117'},
-  {t:'store',ic:'guardachuva',img:'img/guarda-chuva.webp',n:'Guarda-chuva Dublin automático com proteção UV',p:1200,u:'/produto/guarda-chuva-dublin-automatico-com-protecao-uv-azul-marinho-490'},
-  {t:'store',ic:'sabonete',img:'img/sabonete.webp',n:'Kit trilogia de sabonetes artesanais personalizados',p:1150,u:'/produto/kit-trilogia-sabonetes-artesanais-personalizados-387'},
-  {b:1,t:'store',ic:'pin',img:'img/kit-pin.webp',n:'Kit pin balão adesivado médio (broche, 10 unidades)',p:2850,u:'/produto/kit-pin-balao-adesivado-medio-colorido-broche-logo-novo-10-unidades-478'},
-  {t:'store',ic:'churrasco',img:'img/churrasco.webp',n:'Kit churrasco Rio Grande do Sul (4 peças)',p:3550,u:'/produto/kit-churrasco-rio-grande-do-sul-4-pecas-621'},
-  {t:'store',ic:'mala',img:'img/mala.webp',n:'Mala de viagem Balão REMAX',p:4000,u:'/produto/mala-de-viagem-balao-remax-logo-novo-464'},
+  {b:1,t:'store',ic:'camiseta',img:'img/camiseta.webp',n:'Camiseta REMAX (Mônaco, Toronto, Austin ou Inspirar Vidas)',p:1900,u:'/produto/camiseta-monaco-off-white-unissex-676',nt:'Várias cores e modelos na loja. Inclui frete Sedex de R$ 40'},
+  {b:1,t:'store',ic:'polo',img:'img/polo-marrocos.webp',n:'Polo Marrocos ou Veneza',p:3100,u:'/produto/polo-marrocos-bege-feminina-remax-671',nt:'Masculina e feminina. Inclui frete Sedex de R$ 40'},
+  {b:1,t:'store',ic:'polo',img:'img/polo-florenca.webp',n:'Polo Florença, Bariloche ou Puerto Madero',p:3700,u:'/produto/polo-florenca-masculina-preta-remax-673',nt:'Masculina e feminina. Inclui frete Sedex de R$ 40'},
+  {b:1,t:'store',ic:'camisa',img:'img/camisa-feminina.webp',n:'Camisa social feminina Victoria City ou Chelsea',p:4700,u:'/produto/camisa-feminina-victoria-city-azul-marinho-remax-654',nt:'Inclui frete Sedex de R$ 40'},
+  {b:1,t:'store',ic:'camisa',img:'img/camisa-holanda.webp',n:'Camisa social masculina Holanda',p:6500,u:'/produto/camisa-social-masculina-holanda-preta-remax-656',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'caneta',img:'img/caneta.webp',n:'Caneta REMAX San Diego',p:750,u:'/produto/caneta-remax-san-diego-preta-unitaria-237',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'sacola',img:'img/sacola-pequena.webp',n:'Sacola personalizada REMAX (pequena)',p:650,u:'/produto/sacola-personalizada-remax-pequena-29cmx25cm-397',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'sacola',img:'img/sacola-grande.webp',n:'Sacola personalizada REMAX (grande)',p:700,u:'/produto/sacola-personalizada-remax-grande-42cm-x-36cm-362',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'chaveiro',img:'img/chaveiro.webp',n:'Kit chaveiro balão (5 unidades)',p:2100,u:'/produto/kit-chaveiro-balao-5-unidades-117',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'guardachuva',img:'img/guarda-chuva.webp',n:'Guarda-chuva Dublin automático com proteção UV',p:1750,u:'/produto/guarda-chuva-dublin-automatico-com-protecao-uv-azul-marinho-490',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'sabonete',img:'img/sabonete.webp',n:'Kit trilogia de sabonetes artesanais personalizados',p:1700,u:'/produto/kit-trilogia-sabonetes-artesanais-personalizados-387',nt:'Inclui frete Sedex de R$ 40'},
+  {b:1,t:'store',ic:'pin',img:'img/kit-pin.webp',n:'Kit pin balão adesivado médio (broche, 10 unidades)',p:3400,u:'/produto/kit-pin-balao-adesivado-medio-colorido-broche-logo-novo-10-unidades-478',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'churrasco',img:'img/churrasco.webp',n:'Kit churrasco Rio Grande do Sul (4 peças)',p:4100,u:'/produto/kit-churrasco-rio-grande-do-sul-4-pecas-621',nt:'Inclui frete Sedex de R$ 40'},
+  {t:'store',ic:'mala',img:'img/mala.webp',n:'Mala de viagem Balão REMAX',p:4550,u:'/produto/mala-de-viagem-balao-remax-logo-novo-464',nt:'Inclui frete Sedex de R$ 40'},
   {b:1,t:'grafico',ic:'cartao',n:'Cartão fotográfico 250g, 9x5 cm, frente e verso',p:1000,nt:'1.000 unidades, com frete'},
   {b:1,t:'grafico',ic:'verniz',n:'Cartão com verniz localizado 300g, 4x5 cm, frente e verso',p:1950,nt:'1.000 unidades, com frete'},
   {b:1,t:'grafico',ic:'panfleto',n:'Panfleto 70g, 10x14 cm, frente e verso',p:2650,nt:'5.000 unidades, com frete'},
