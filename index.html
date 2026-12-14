@@ -590,9 +590,9 @@ async function loadPublic(){
     if (rr.ok) { const rows = await rr.json(); if (Array.isArray(rows)) pub.ranking = rows.map(r => ({ posicao: r.posicao, nome: r.nome, pontos: r.pontos, foto: r.foto_path ? SB+'/storage/v1/object/public/perfis/'+r.foto_path : null })); }
   } catch (e) {}
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
-  if (agencySlug !== 'remax-influencer') { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
+  if (agencySlug !== 'remax-influencer' && !genericHome) { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
   if (genericHome) {
-    $('#rankCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); $('#dealSec').classList.add('hidden');
+    $('#rankCard').classList.add('hidden'); $('#dealSec').classList.add('hidden');
     $('#agencyCard').classList.remove('hidden');
     const nt = $('#homeNote'); if (nt) nt.classList.remove('hidden');
   }
