@@ -551,6 +551,11 @@ async function loadPublic(){
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
   $('#pointsTable').innerHTML = (pub.acoes||[]).map((a,i) => `<tr class="${i>=5?'ptx hidden':''}"${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   { const extra = document.querySelectorAll('#pointsTable tr.ptx'); const mb = $('#ptMore'); mb.classList.toggle('hidden', !extra.length); mb.textContent = `Ver mais (${extra.length})`; mb.dataset.open = ''; mb.onclick = () => { const open = mb.dataset.open === '1'; extra.forEach(r => r.classList.toggle('hidden', open)); mb.dataset.open = open ? '' : '1'; mb.textContent = open ? `Ver mais (${extra.length})` : 'Ver menos'; }; }
+  try { // ranking com nome e sobrenome (consulta pública só com nome, pontos e foto)
+    const SB='https://awatbgmaswrxuycrabvp.supabase.co';
+    const rr = await fetch(SB+'/rest/v1/tm_ranking_publico?agencia=eq.'+encodeURIComponent(agencySlug)+'&order=posicao.asc&limit=10', { headers: { apikey: 'sb_publishable_rsq2-ZRYqqe4p95sRMwRvg_yyBL_gGB' } });
+    if (rr.ok) { const rows = await rr.json(); if (Array.isArray(rows)) pub.ranking = rows.map(r => ({ posicao: r.posicao, nome: r.nome, pontos: r.pontos, foto: r.foto_path ? SB+'/storage/v1/object/public/perfis/'+r.foto_path : null })); }
+  } catch (e) {}
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer') { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
   renderCatalogo();
