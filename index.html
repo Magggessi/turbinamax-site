@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TURBINA MAX 2.0 — Programa de pontos</title>
 <meta name="description" content="Programa de pontos TURBINA MAX 2.0: corretores, clientes e parceiros acumulam pontos, acompanham o saldo e trocam por prêmios.">
@@ -288,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p style="margin-top:2px">quando o <b>comprador</b> que você indicou concluir a compra do imóvel.</p>
       <div class="row" style="margin-top:14px"><button class="btn red" data-open="signup">Quero participar</button></div>
     </div>
-    <div class="card rank">
+    <div class="card rank" id="rankCard">
       <h3 style="font-size:20px">Ranking dos corretores</h3>
       <p class="mini" style="margin:4px 0 8px">Temporada atual</p>
       <ol id="rankList"><li class="empty" style="display:block">A temporada está começando. 🚀</li></ol>
@@ -324,6 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div></section>
 
   <section class="s" style="padding-top:0"><div class="wrap">
+    <p class="mini hidden" id="homeNote" style="margin:0 0 14px;text-align:center">Já participa? Acesse pelo endereço da sua agência (por exemplo, turbinamax.com.br/nome-da-agencia) para ver o ranking e os prêmios dela. Se não souber o endereço, peça ao gestor da sua agência.</p>
     <div class="card" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center" id="agencyCard">
       <div>
         <h2>Use o TURBINA MAX na sua agência</h2>
@@ -382,7 +384,11 @@ const errMsg = (e) => ERR[e] || 'Algo deu errado. Tente de novo.';
 
 let session = LS.get('tm_session');
 const params = new URLSearchParams(location.search);
-let agencySlug = params.get('agencia') || LS.get('tm_agencia') || 'remax-influencer';
+const pathSeg = decodeURIComponent((location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0] || '')).toLowerCase();
+const pathAgency = (pathSeg && !pathSeg.includes('.')) ? (pathSeg === 'influencer' ? 'remax-influencer' : pathSeg) : '';
+const routeAgency = params.get('agencia') || pathAgency;       // agência pedida de forma explícita no endereço
+let agencySlug = routeAgency || LS.get('tm_agencia') || 'remax-influencer';
+const genericHome = !routeAgency;                                // página inicial neutra: sem ranking nem conteúdo de uma agência
 LS.set('tm_agencia', agencySlug);
 let pub = null, me = null, tab = 'inicio';
 
@@ -559,7 +565,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'
 async function loadPublic(){
   pub = await api('/public?agencia=' + encodeURIComponent(agencySlug));
   if (!pub.ok) { if (agencySlug !== 'remax-influencer') { agencySlug='remax-influencer'; LS.set('tm_agencia', agencySlug); return loadPublic(); } return; }
-  if (params.get('agencia')) $('#agLine').textContent = ' · ' + pub.agencia.nome;
+  if (routeAgency) $('#agLine').textContent = ' · ' + pub.agencia.nome;
   $('#ctaWa').href = waLink('Oi, Maxia! Quero indicar alguém no TURBINA MAX.'); $('#ctaMx').href = waLink('Oi, Maxia! Quero participar do TURBINA MAX.'); if (!pub.agencia.whatsapp) $('#ctaMx').closest('section').classList.add('hidden');
   if (!pub.agencia.whatsapp) $('#ctaWa').classList.add('hidden');
   const ind = pub.indicacoes || [];
@@ -578,13 +584,18 @@ async function loadPublic(){
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
   $('#pointsTable').innerHTML = (pub.acoes||[]).map((a,i) => `<tr class="${i>=5?'ptx hidden':''}"${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   { const extra = document.querySelectorAll('#pointsTable tr.ptx'); const mb = $('#ptMore'); mb.classList.toggle('hidden', !extra.length); mb.textContent = `Ver mais (${extra.length})`; mb.dataset.open = ''; mb.onclick = () => { const open = mb.dataset.open === '1'; extra.forEach(r => r.classList.toggle('hidden', open)); mb.dataset.open = open ? '' : '1'; mb.textContent = open ? `Ver mais (${extra.length})` : 'Ver menos'; }; }
-  try { // ranking com nome e sobrenome (consulta pública só com nome, pontos e foto)
+  if (!genericHome) try { // ranking com nome e sobrenome (consulta pública só com nome, pontos e foto)
     const SB='https://awatbgmaswrxuycrabvp.supabase.co';
     const rr = await fetch(SB+'/rest/v1/tm_ranking_publico?agencia=eq.'+encodeURIComponent(agencySlug)+'&order=posicao.asc&limit=10', { headers: { apikey: 'sb_publishable_rsq2-ZRYqqe4p95sRMwRvg_yyBL_gGB' } });
     if (rr.ok) { const rows = await rr.json(); if (Array.isArray(rows)) pub.ranking = rows.map(r => ({ posicao: r.posicao, nome: r.nome, pontos: r.pontos, foto: r.foto_path ? SB+'/storage/v1/object/public/perfis/'+r.foto_path : null })); }
   } catch (e) {}
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer') { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
+  if (genericHome) {
+    $('#rankCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); $('#dealSec').classList.add('hidden');
+    $('#agencyCard').classList.remove('hidden');
+    const nt = $('#homeNote'); if (nt) nt.classList.remove('hidden');
+  }
   renderCatalogo();
 }
 

@@ -1,0 +1,4 @@
+# Cada agência tem o próprio endereço: /influencer, /nome-da-agencia.
+# Arquivos que existem (sobre.html, imagens) continuam sendo servidos normalmente.
+/influencer   /index.html   200
+/:agencia     /index.html   200
