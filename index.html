@@ -220,6 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <a class="brand" href="./" id="brandLink"><img src="icon-2.png" alt=""><span>TURBINA<span class="mx">MAX</span></span><span class="badge">2.0</span></a>
     <div class="sp"></div>
     <button class="btn primary sm" id="btnLogin">Entrar</button>
+    <button class="btn primary sm hidden" id="btnPanel">Meu painel</button>
     <button class="pill hidden" id="btnMe"><span class="avatar" id="meAvatar"></span><span class="nm" id="meName"></span><b id="meSaldo"></b></button>
   </div>
 </header>
@@ -414,6 +415,14 @@ $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeM
 document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (!o) return; const k=o.dataset.open; if(k==='login') loginModal(); if(k==='signup') signupModal(); if(k==='agency') agencyModal(); });
 $('#btnLogin').onclick = () => loginModal();
 $('#btnMe').onclick = () => { if (me) go('perfil'); };
+// logo: quem está logado vai para a página inicial pública sem sair da conta, e volta pelo botão "Meu painel"
+function showHome(on){
+  $('#landing').classList.toggle('hidden', !on); $('#app').classList.toggle('hidden', on); $('#bottomnav').classList.toggle('hidden', on);
+  $('#btnPanel').classList.toggle('hidden', !on); $('#btnMe').classList.toggle('hidden', on);
+  window.scrollTo(0,0);
+}
+$('#brandLink').addEventListener('click', e => { if (!me) return; e.preventDefault(); showHome(true); });
+$('#btnPanel').onclick = () => showHome(false);
 
 function maxiaFallback(){ return `<div class="msg info">Você também pode pedir seu link de acesso direto à MaxIA no WhatsApp.<div style="margin-top:10px"><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('Oi, Maxia! Quero o link do meu painel do TURBINA MAX.')}">Pedir link à MaxIA</a></div></div>`; }
 
