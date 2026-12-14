@@ -93,6 +93,18 @@ table.tb{width:100%;border-collapse:collapse}
 .ref h3{font-size:22px}.ref p{color:#C9D3EA}
 .ref .big{font-size:44px;font-weight:800;color:#fff}
 .ref .big small{font-size:16px;color:#C9D3EA;font-weight:600}
+.cat-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 18px}.cat-tools .seg{max-width:460px;flex:1}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cat-it{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.cat-it .im{background:var(--bg);border-radius:12px;height:112px;display:flex;align-items:center;justify-content:center;position:relative}
+.cat-it .im svg{width:84px;height:84px}
+.cat-it .im .tg{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.cat-it h4{margin:0;font-family:Manrope,Inter,sans-serif;font-size:15px;line-height:1.3;color:var(--navy)}
+.cat-it .nt{font-size:12.5px;color:var(--muted);line-height:1.4;flex:1}
+.cat-it .pp{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--navy)}.cat-it .pp small{font-size:13px;color:var(--muted);font-weight:600}
+.cat-it .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cat-it a.lk{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+
 .recruit{background:linear-gradient(135deg,var(--red),#B5121B);color:#fff;border:0;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
 .recruit .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;margin-bottom:10px}
 .recruit h2{color:#fff;margin:0 0 8px}.recruit p{color:#FFE3E4;margin:0}
@@ -164,6 +176,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 </head>
 <body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-camiseta" viewBox="0 0 64 64"><path d="M22 9 8 17l6 11 7-4v31h22V24l7 4 6-11-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#10182B"/><path d="M26 9c2 4 5 6 6 6s4-2 6-6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".5"/><rect x="25" y="30" width="14" height="6" rx="2" fill="#E8202A"/></symbol>
+<symbol id="ic-polo" viewBox="0 0 64 64"><path d="M22 9 8 17l6 11 7-4v31h22V24l7 4 6-11-14-8-10 6z" fill="#1747FF"/><path d="M22 9l10 11 10-11-4-1-6 7-6-7z" fill="#fff"/><path d="M32 20v14" stroke="#fff" stroke-width="2"/><circle cx="32" cy="25" r="1.3" fill="#10182B"/><circle cx="32" cy="30" r="1.3" fill="#10182B"/></symbol>
+<symbol id="ic-camisa" viewBox="0 0 64 64"><path d="M20 10 7 19l6 11 7-3v30h24V27l7 3 6-11-13-9-12 7z" fill="#10182B"/><path d="M20 10l12 11 12-11-5-2-7 6-7-6z" fill="#fff"/><path d="M32 21v35" stroke="#5F6B82" stroke-width="1.5"/><circle cx="32" cy="29" r="1.3" fill="#fff"/><circle cx="32" cy="37" r="1.3" fill="#fff"/><circle cx="32" cy="45" r="1.3" fill="#fff"/></symbol>
+<symbol id="ic-caneta" viewBox="0 0 64 64"><path d="M44 6l14 14-30 30-16 4 4-16z" fill="#10182B"/><path d="M12 54l4-12 8 8z" fill="#E8202A"/><path d="M44 6l14 14-5 5-14-14z" fill="#1747FF"/></symbol>
+<symbol id="ic-sacola" viewBox="0 0 64 64"><path d="M20 24c0-8 5-14 12-14s12 6 12 14" fill="none" stroke="#10182B" stroke-width="3.5" stroke-linecap="round"/><path d="M12 24h40l-3 32H15z" fill="#E8202A"/><circle cx="32" cy="38" r="6" fill="#fff" opacity=".9"/></symbol>
+<symbol id="ic-chaveiro" viewBox="0 0 64 64"><circle cx="32" cy="12" r="6" fill="none" stroke="#5F6B82" stroke-width="3"/><path d="M32 18v10" stroke="#5F6B82" stroke-width="3"/><ellipse cx="32" cy="42" rx="12" ry="14" fill="#E8202A"/><path d="M32 56l-4 5h8z" fill="#E8202A"/><path d="M26 36c1-4 4-6 6-6" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/></symbol>
+<symbol id="ic-guardachuva" viewBox="0 0 64 64"><path d="M6 32C8 16 20 8 32 8s24 8 26 24z" fill="#1747FF"/><path d="M6 32c4-4 9-4 13 0 4-4 9-4 13 0 4-4 9-4 13 0 4-4 9-4 13 0" fill="#10182B" opacity=".25"/><path d="M32 32v20a5 5 0 0 1-10 0" fill="none" stroke="#10182B" stroke-width="3.5" stroke-linecap="round"/><path d="M32 4v4" stroke="#10182B" stroke-width="3"/></symbol>
+<symbol id="ic-sabonete" viewBox="0 0 64 64"><rect x="8" y="14" width="34" height="16" rx="6" fill="#F4C7A4"/><rect x="22" y="34" width="34" height="16" rx="6" fill="#E8B88D"/><rect x="12" y="44" width="22" height="12" rx="5" fill="#D9A579"/><circle cx="50" cy="12" r="4" fill="#fff" stroke="#E4E8F0"/><circle cx="56" cy="20" r="2.5" fill="#fff" stroke="#E4E8F0"/></symbol>
+<symbol id="ic-mala" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="34" rx="5" fill="#E8202A"/><path d="M24 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none" stroke="#10182B" stroke-width="3.5"/><path d="M22 18v34M42 18v34" stroke="#fff" stroke-width="2" opacity=".35"/><rect x="26" y="52" width="4" height="5" rx="1.5" fill="#10182B"/><rect x="34" y="52" width="4" height="5" rx="1.5" fill="#10182B"/></symbol>
+<symbol id="ic-churrasco" viewBox="0 0 64 64"><path d="M10 54 46 18" stroke="#5F6B82" stroke-width="3.5" stroke-linecap="round"/><rect x="22" y="30" width="12" height="9" rx="3" transform="rotate(-45 28 34)" fill="#B3402A"/><rect x="29" y="23" width="11" height="9" rx="3" transform="rotate(-45 34 27)" fill="#E8202A"/><rect x="15" y="37" width="11" height="9" rx="3" transform="rotate(-45 20 41)" fill="#C9632B"/><path d="M46 18l8-8m-3 0h3v3" stroke="#10182B" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 64 64"><circle cx="32" cy="28" r="18" fill="#fff" stroke="#E4E8F0" stroke-width="2"/><path d="M32 12c-8 0-12 6-12 12 0 7 6 12 12 12s12-5 12-12c0-6-4-12-12-12z" fill="#E8202A"/><path d="M32 36l-3 5h6z" fill="#E8202A"/><path d="M32 12c-4 0-7 4-7 8" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><rect x="29" y="44" width="6" height="12" rx="3" fill="#10182B"/></symbol>
+<symbol id="ic-cartao" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="4" fill="#fff" stroke="#10182B" stroke-width="2.5"/><rect x="6" y="14" width="52" height="9" rx="4" fill="#E8202A"/><circle cx="17" cy="35" r="6" fill="#E4E8F0"/><rect x="28" y="30" width="24" height="3.5" rx="1.7" fill="#10182B"/><rect x="28" y="37" width="18" height="3" rx="1.5" fill="#5F6B82"/><rect x="12" y="44" width="30" height="2.5" rx="1.2" fill="#C9D3EA"/></symbol>
+<symbol id="ic-verniz" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="4" fill="#10182B"/><rect x="6" y="14" width="52" height="9" rx="4" fill="#1747FF"/><circle cx="17" cy="35" r="6" fill="#fff" opacity=".9"/><rect x="28" y="30" width="24" height="3.5" rx="1.7" fill="#fff"/><rect x="28" y="37" width="18" height="3" rx="1.5" fill="#9FB0D6"/><path d="M40 14 24 50h8l16-36z" fill="#fff" opacity=".18"/><path d="M50 18l1.4 3.2 3.2 1.4-3.2 1.4L50 27l-1.4-3-3.2-1.4 3.2-1.4z" fill="#fff"/></symbol>
+<symbol id="ic-panfleto" viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="3" fill="#fff" stroke="#10182B" stroke-width="2.5"/><rect x="14" y="6" width="36" height="14" rx="3" fill="#E8202A"/><rect x="20" y="26" width="24" height="3.5" rx="1.7" fill="#10182B"/><rect x="20" y="33" width="24" height="2.5" rx="1.2" fill="#C9D3EA"/><rect x="20" y="38" width="18" height="2.5" rx="1.2" fill="#C9D3EA"/><rect x="20" y="46" width="14" height="6" rx="2" fill="#1747FF"/></symbol>
+<symbol id="ic-lona" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="36" rx="3" fill="#1747FF"/><rect x="6" y="10" width="52" height="9" fill="#E8202A"/><rect x="14" y="26" width="30" height="4" rx="2" fill="#fff"/><rect x="14" y="33" width="22" height="3" rx="1.5" fill="#C9D3EA"/><circle cx="10" cy="14" r="1.6" fill="#fff"/><circle cx="54" cy="14" r="1.6" fill="#fff"/><circle cx="10" cy="42" r="1.6" fill="#fff"/><circle cx="54" cy="42" r="1.6" fill="#fff"/><path d="M20 46v12M44 46v12M14 58h12M38 58h12" stroke="#10182B" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
 
 <header class="top">
   <div class="wrap">
@@ -249,6 +280,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <h2>Tabela de pontos dos corretores</h2>
     <p class="sub">Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
     <div class="card"><table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table></div>
+  </div></section>
+
+  <section class="s" style="padding-top:0" id="catSec"><div class="wrap">
+    <h2>Troque seus pontos</h2>
+    <p class="sub">Catálogo de prêmios com itens da REMAX Store e do material gráfico da imobiliária, já convertidos em pontos do programa. Pontos não são trocados por dinheiro.</p>
+    <div class="cat-tools"><div class="seg" id="catSeg"><button data-f="all" class="on">Todos</button><button data-f="store">REMAX Store</button><button data-f="grafico">Material gráfico</button></div></div>
+    <div class="cat-grid" id="catGrid"></div>
+    <p class="mini" style="margin-top:14px">Imagens ilustrativas. A disponibilidade depende de estoque e a equipe combina a entrega ou a retirada com você. Os itens da REMAX Store seguem os preços do site da loja em 14/12/2026 e o material gráfico inclui o frete do pedido; a pontuação pode ser ajustada a qualquer momento. Valores em pontos são referências do catálogo e não têm valor em dinheiro.</p>
+    <div class="row" style="margin-top:10px"><a class="btn ghost" href="https://www.remaxstore.com.br/produtos" target="_blank" rel="noopener">Ver a loja completa</a></div>
   </div></section>
 
   <section class="s" style="padding-top:0"><div class="wrap">
@@ -437,6 +477,45 @@ function agencyModal(){
   };
 }
 
+
+// ---------- catálogo de troca (REMAX Store + material gráfico) ----------
+const STORE='https://www.remaxstore.com.br';
+const CATALOGO = [
+  {t:'store',ic:'camiseta',n:'Camiseta REMAX (Mônaco, Toronto, Austin ou Inspirar Vidas)',p:1350,u:'/produto/camiseta-monaco-off-white-unissex-676',nt:'Várias cores e modelos na loja'},
+  {t:'store',ic:'polo',n:'Polo Marrocos ou Veneza',p:2550,u:'/produto/polo-marrocos-bege-feminina-remax-671',nt:'Masculina e feminina'},
+  {t:'store',ic:'polo',n:'Polo Florença, Bariloche ou Puerto Madero',p:3150,u:'/produto/polo-florenca-masculina-preta-remax-673',nt:'Masculina e feminina'},
+  {t:'store',ic:'camisa',n:'Camisa social feminina Victoria City ou Chelsea',p:4150,u:'/produto/camisa-feminina-victoria-city-azul-marinho-remax-654'},
+  {t:'store',ic:'camisa',n:'Camisa social masculina Holanda',p:5950,u:'/produto/camisa-social-masculina-holanda-preta-remax-656'},
+  {t:'store',ic:'caneta',n:'Caneta REMAX San Diego',p:200,u:'/produto/caneta-remax-san-diego-preta-unitaria-237'},
+  {t:'store',ic:'sacola',n:'Sacola personalizada REMAX (pequena)',p:100,u:'/produto/sacola-personalizada-remax-pequena-29cmx25cm-397'},
+  {t:'store',ic:'sacola',n:'Sacola personalizada REMAX (grande)',p:150},
+  {t:'store',ic:'chaveiro',n:'Kit chaveiro balão (5 unidades)',p:700,u:'/produto/kit-chaveiro-balao-5-unidades-177'},
+  {t:'store',ic:'guardachuva',n:'Guarda-chuva Dublin automático com proteção UV',p:1200},
+  {t:'store',ic:'sabonete',n:'Kit trilogia de sabonetes artesanais personalizados',p:1150},
+  {t:'store',ic:'pin',n:'Kit pin balão adesivado médio (broche)',p:2850},
+  {t:'store',ic:'churrasco',n:'Kit churrasco Rio Grande do Sul (4 peças)',p:3550,u:'/produto/kit-churrasco-rio-grande-do-sul-4-pecas-621'},
+  {t:'store',ic:'mala',n:'Mala de viagem Balão REMAX',p:4000,u:'/produto/mala-de-viagem-balao-remax-logo-novo-464'},
+  {t:'grafico',ic:'cartao',n:'Cartão fotográfico 250g, 9x5 cm, frente e verso',p:1000,nt:'1.000 unidades, com frete'},
+  {t:'grafico',ic:'verniz',n:'Cartão com verniz localizado 300g, 4x5 cm, frente e verso',p:1950,nt:'1.000 unidades, com frete'},
+  {t:'grafico',ic:'panfleto',n:'Panfleto 70g, 10x14 cm, frente e verso',p:2650,nt:'5.000 unidades, com frete'},
+  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, frente e verso',p:2850,nt:'2.500 unidades, com frete'},
+  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, só frente',p:2350,nt:'2.500 unidades, com frete'},
+  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 14x20 cm, só frente',p:4250,nt:'2.500 unidades, com frete'},
+  {t:'grafico',ic:'lona',n:'Lona (placa) 80x60 cm',p:950,nt:'1 a 2 unidades, com frete. Tamanho personalizado sob consulta'},
+  {t:'grafico',ic:'lona',n:'Lona (placa) 60x40 cm',p:950,nt:'1 a 4 unidades, com frete. Tamanho personalizado sob consulta'}
+];
+let catFilter='all';
+function renderCatalogo(){
+  const g=$('#catGrid'); if(!g) return;
+  const list=CATALOGO.filter(i=>catFilter==='all'||i.t===catFilter).sort((a,b)=>a.p-b.p);
+  g.innerHTML=list.map(i=>{
+    const link=i.u?STORE+i.u:STORE+'/produtos';
+    const wa=waLink(`Oi, Maxia! Quero trocar meus pontos do TURBINA MAX por: ${i.n}.`);
+    return `<div class="cat-it"><div class="im"><span class="tg">${i.t==='store'?'REMAX Store':'Material gráfico'}</span><svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg></div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
+  }).join('');
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'); if(!b) return; catFilter=b.dataset.f; document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderCatalogo(); });
+
 // ---------- página pública ----------
 async function loadPublic(){
   pub = await api('/public?agencia=' + encodeURIComponent(agencySlug));
@@ -460,7 +539,8 @@ async function loadPublic(){
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
   $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
-  if (agencySlug !== 'remax-influencer') $('#agencyCard').classList.add('hidden');
+  if (agencySlug !== 'remax-influencer') { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
+  renderCatalogo();
 }
 
 // ---------- painel ----------
