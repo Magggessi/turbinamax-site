@@ -903,6 +903,7 @@ async function boot(){
     }
   }
   await loadPublic();
+  if (location.hash === '#agencia') { const b = document.querySelector('[data-open=agency]'); if (b) b.click(); }
 }
 boot();
 })();
