@@ -103,6 +103,7 @@ table.tb{width:100%;border-collapse:collapse}
 .cat-it h4{margin:0;font-family:Manrope,Inter,sans-serif;font-size:15px;line-height:1.3;color:var(--navy)}
 .cat-it .nt{font-size:12.5px;color:var(--muted);line-height:1.4;flex:1}
 .cat-it .pp{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--navy)}.cat-it .pp small{font-size:13px;color:var(--muted);font-weight:600}
+.aud{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:8px}.aud.all{background:#E6F7EE;color:#0B6B3A}.aud.brk{background:#E8EDFF;color:#1747FF}.cat-it .im .tg.brk{background:#1747FF;color:#fff;border-color:#1747FF;left:auto;right:8px}
 .cat-it .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .cat-it a.lk{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
 
@@ -252,8 +253,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   <section class="s" style="padding-top:0"><div class="wrap grid2">
     <div class="card ref">
+      <span class="aud all">Clientes, parceiros e amigos</span>
       <h3>Indique e ganhe</h3>
-      <p>Para clientes, parceiros e amigos da casa.</p>
+      <p>Quem não é corretor também pontua: indique e acompanhe pelo site ou pela MaxIA.</p>
       <div class="big" id="refPts1">400 <small>pts</small></div>
       <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>Captação com Representação Exclusiva (CRE)</b>.</p>
       <div class="big" id="refPts2">1.000 <small>pts</small></div>
@@ -272,6 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <section class="s" style="padding-top:0" id="dealSec"><div class="wrap">
     <div class="card deal" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center">
       <div>
+        <span class="aud all">Clientes, parceiros e amigos</span>
         <h2>Comprou ou vendeu com a gente?</h2>
         <p class="sub" style="margin-bottom:0">Clientes que compraram ou venderam imóvel com a imobiliária ganham pontos e trocam por um <b>brinde exclusivo</b>. É só contar para a MaxIA qual foi o imóvel; a equipe confirma e os pontos entram no seu saldo.</p>
       </div>
@@ -281,16 +284,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div></section>
 
   <section class="s" style="padding-top:0"><div class="wrap">
+    <span class="aud brk">Somente corretores</span>
     <h2>Tabela de pontos dos corretores</h2>
-    <p class="sub">Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
+    <p class="sub">Estas ações valem só para corretores da equipe. Clientes, parceiros e amigos pontuam pelas indicações e pelo negócio fechado, nos quadros acima. Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
     <div class="card"><table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table></div>
     <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost hidden" id="ptMore" type="button">Ver mais</button></div>
   </div></section>
 
   <section class="s" style="padding-top:0" id="catSec"><div class="wrap">
     <h2>Troque seus pontos</h2>
-    <p class="sub">Catálogo de prêmios com itens da REMAX Store e do material gráfico da imobiliária, já convertidos em pontos do programa. Pontos não são trocados por dinheiro.</p>
-    <div class="cat-tools"><div class="seg" id="catSeg"><button data-f="all" class="on">Todos</button><button data-f="store">REMAX Store</button><button data-f="grafico">Material gráfico</button><button data-f="vale">Vale-presente</button></div></div>
+    <p class="sub">Catálogo de prêmios com itens da REMAX Store e do material gráfico da imobiliária, já convertidos em pontos do programa. Uniformes, material gráfico e pins da REMAX são exclusivos para corretores; os demais itens valem para clientes, parceiros e amigos. Pontos não são trocados por dinheiro.</p>
+    <div class="cat-tools"><div class="seg" id="catSeg"><button data-f="all" class="on">Todos</button><button data-f="pub">Para todos</button><button data-f="brk">Só corretores</button><button data-f="store">REMAX Store</button><button data-f="grafico">Material gráfico</button><button data-f="vale">Vale-presente</button></div></div>
     <div class="cat-grid" id="catGrid"></div>
     <p class="mini" style="margin-top:14px">Fotos da REMAX Store e imagens ilustrativas no material gráfico. A disponibilidade depende de estoque e a equipe combina a entrega ou a retirada com você. Os itens da REMAX Store seguem os preços do site da loja em 14/12/2026 e o material gráfico inclui o frete do pedido; a pontuação pode ser ajustada a qualquer momento. Valores em pontos são referências do catálogo e não têm valor em dinheiro.</p>
     <div class="row" style="margin-top:10px"><a class="btn ghost" href="https://www.remaxstore.com.br/produtos" target="_blank" rel="noopener">Ver a loja completa</a></div>
@@ -486,28 +490,28 @@ function agencyModal(){
 // ---------- catálogo de troca (REMAX Store + material gráfico) ----------
 const STORE='https://www.remaxstore.com.br';
 const CATALOGO = [
-  {t:'store',ic:'camiseta',img:'img/camiseta.webp',n:'Camiseta REMAX (Mônaco, Toronto, Austin ou Inspirar Vidas)',p:1350,u:'/produto/camiseta-monaco-off-white-unissex-676',nt:'Várias cores e modelos na loja'},
-  {t:'store',ic:'polo',img:'img/polo-marrocos.webp',n:'Polo Marrocos ou Veneza',p:2550,u:'/produto/polo-marrocos-bege-feminina-remax-671',nt:'Masculina e feminina'},
-  {t:'store',ic:'polo',img:'img/polo-florenca.webp',n:'Polo Florença, Bariloche ou Puerto Madero',p:3150,u:'/produto/polo-florenca-masculina-preta-remax-673',nt:'Masculina e feminina'},
-  {t:'store',ic:'camisa',img:'img/camisa-feminina.webp',n:'Camisa social feminina Victoria City ou Chelsea',p:4150,u:'/produto/camisa-feminina-victoria-city-azul-marinho-remax-654'},
-  {t:'store',ic:'camisa',img:'img/camisa-holanda.webp',n:'Camisa social masculina Holanda',p:5950,u:'/produto/camisa-social-masculina-holanda-preta-remax-656'},
+  {b:1,t:'store',ic:'camiseta',img:'img/camiseta.webp',n:'Camiseta REMAX (Mônaco, Toronto, Austin ou Inspirar Vidas)',p:1350,u:'/produto/camiseta-monaco-off-white-unissex-676',nt:'Várias cores e modelos na loja'},
+  {b:1,t:'store',ic:'polo',img:'img/polo-marrocos.webp',n:'Polo Marrocos ou Veneza',p:2550,u:'/produto/polo-marrocos-bege-feminina-remax-671',nt:'Masculina e feminina'},
+  {b:1,t:'store',ic:'polo',img:'img/polo-florenca.webp',n:'Polo Florença, Bariloche ou Puerto Madero',p:3150,u:'/produto/polo-florenca-masculina-preta-remax-673',nt:'Masculina e feminina'},
+  {b:1,t:'store',ic:'camisa',img:'img/camisa-feminina.webp',n:'Camisa social feminina Victoria City ou Chelsea',p:4150,u:'/produto/camisa-feminina-victoria-city-azul-marinho-remax-654'},
+  {b:1,t:'store',ic:'camisa',img:'img/camisa-holanda.webp',n:'Camisa social masculina Holanda',p:5950,u:'/produto/camisa-social-masculina-holanda-preta-remax-656'},
   {t:'store',ic:'caneta',img:'img/caneta.webp',n:'Caneta REMAX San Diego',p:200,u:'/produto/caneta-remax-san-diego-preta-unitaria-237'},
   {t:'store',ic:'sacola',img:'img/sacola-pequena.webp',n:'Sacola personalizada REMAX (pequena)',p:100,u:'/produto/sacola-personalizada-remax-pequena-29cmx25cm-397'},
   {t:'store',ic:'sacola',img:'img/sacola-grande.webp',n:'Sacola personalizada REMAX (grande)',p:150,u:'/produto/sacola-personalizada-remax-grande-42cm-x-36cm-362'},
   {t:'store',ic:'chaveiro',img:'img/chaveiro.webp',n:'Kit chaveiro balão (5 unidades)',p:1550,u:'/produto/kit-chaveiro-balao-5-unidades-117'},
   {t:'store',ic:'guardachuva',img:'img/guarda-chuva.webp',n:'Guarda-chuva Dublin automático com proteção UV',p:1200,u:'/produto/guarda-chuva-dublin-automatico-com-protecao-uv-azul-marinho-490'},
   {t:'store',ic:'sabonete',img:'img/sabonete.webp',n:'Kit trilogia de sabonetes artesanais personalizados',p:1150,u:'/produto/kit-trilogia-sabonetes-artesanais-personalizados-387'},
-  {t:'store',ic:'pin',img:'img/kit-pin.webp',n:'Kit pin balão adesivado médio (broche, 10 unidades)',p:2850,u:'/produto/kit-pin-balao-adesivado-medio-colorido-broche-logo-novo-10-unidades-478'},
+  {b:1,t:'store',ic:'pin',img:'img/kit-pin.webp',n:'Kit pin balão adesivado médio (broche, 10 unidades)',p:2850,u:'/produto/kit-pin-balao-adesivado-medio-colorido-broche-logo-novo-10-unidades-478'},
   {t:'store',ic:'churrasco',img:'img/churrasco.webp',n:'Kit churrasco Rio Grande do Sul (4 peças)',p:3550,u:'/produto/kit-churrasco-rio-grande-do-sul-4-pecas-621'},
   {t:'store',ic:'mala',img:'img/mala.webp',n:'Mala de viagem Balão REMAX',p:4000,u:'/produto/mala-de-viagem-balao-remax-logo-novo-464'},
-  {t:'grafico',ic:'cartao',n:'Cartão fotográfico 250g, 9x5 cm, frente e verso',p:1000,nt:'1.000 unidades, com frete'},
-  {t:'grafico',ic:'verniz',n:'Cartão com verniz localizado 300g, 4x5 cm, frente e verso',p:1950,nt:'1.000 unidades, com frete'},
-  {t:'grafico',ic:'panfleto',n:'Panfleto 70g, 10x14 cm, frente e verso',p:2650,nt:'5.000 unidades, com frete'},
-  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, frente e verso',p:2850,nt:'2.500 unidades, com frete'},
-  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, só frente',p:2350,nt:'2.500 unidades, com frete'},
-  {t:'grafico',ic:'panfleto',n:'Panfleto 115g, 14x20 cm, só frente',p:4250,nt:'2.500 unidades, com frete'},
-  {t:'grafico',ic:'lona',n:'Lona (placa) 80x60 cm',p:950,nt:'1 a 2 unidades, com frete. Tamanho personalizado sob consulta'},
-  {t:'grafico',ic:'lona',n:'Lona (placa) 60x40 cm',p:950,nt:'1 a 4 unidades, com frete. Tamanho personalizado sob consulta'},
+  {b:1,t:'grafico',ic:'cartao',n:'Cartão fotográfico 250g, 9x5 cm, frente e verso',p:1000,nt:'1.000 unidades, com frete'},
+  {b:1,t:'grafico',ic:'verniz',n:'Cartão com verniz localizado 300g, 4x5 cm, frente e verso',p:1950,nt:'1.000 unidades, com frete'},
+  {b:1,t:'grafico',ic:'panfleto',n:'Panfleto 70g, 10x14 cm, frente e verso',p:2650,nt:'5.000 unidades, com frete'},
+  {b:1,t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, frente e verso',p:2850,nt:'2.500 unidades, com frete'},
+  {b:1,t:'grafico',ic:'panfleto',n:'Panfleto 115g, 10x14 cm, só frente',p:2350,nt:'2.500 unidades, com frete'},
+  {b:1,t:'grafico',ic:'panfleto',n:'Panfleto 115g, 14x20 cm, só frente',p:4250,nt:'2.500 unidades, com frete'},
+  {b:1,t:'grafico',ic:'lona',n:'Lona (placa) 80x60 cm',p:950,nt:'1 a 2 unidades, com frete. Tamanho personalizado sob consulta'},
+  {b:1,t:'grafico',ic:'lona',n:'Lona (placa) 60x40 cm',p:950,nt:'1 a 4 unidades, com frete. Tamanho personalizado sob consulta'},
   {t:'vale',ic:'vale',n:'Vale-presente Xbox R$ 50',p:700,nt:'Código digital enviado pela equipe'},
   {t:'vale',ic:'vale',n:'Vale-presente Xbox R$ 100',p:1450,nt:'Código digital enviado pela equipe'},
   {t:'vale',ic:'vale',n:'Vale-presente iFood R$ 50',p:700,nt:'Código digital enviado pela equipe'},
@@ -519,11 +523,11 @@ const CATALOGO = [
 let catFilter='all';
 function renderCatalogo(){
   const g=$('#catGrid'); if(!g) return;
-  const list=CATALOGO.filter(i=>catFilter==='all'||i.t===catFilter).sort((a,b)=>a.p-b.p);
+  const list=CATALOGO.filter(i=>catFilter==='all'||(catFilter==='brk'?i.b:catFilter==='pub'?!i.b:i.t===catFilter)).sort((a,b)=>a.p-b.p);
   g.innerHTML=list.map(i=>{
     const link=i.u?STORE+i.u:STORE+'/produtos';
     const wa=waLink(`Oi, Maxia! Quero trocar meus pontos do TURBINA MAX por: ${i.n}.`);
-    return `<div class="cat-it"><div class="im${i.img?' ph':''}"><span class="tg">${i.t==='store'?'REMAX Store':i.t==='vale'?'Vale-presente':'Material gráfico'}</span>${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:`<svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg>`}</div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
+    return `<div class="cat-it"><div class="im${i.img?' ph':''}"><span class="tg">${i.t==='store'?'REMAX Store':i.t==='vale'?'Vale-presente':'Material gráfico'}</span>${i.b?'<span class="tg brk">Só corretores</span>':''}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:`<svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg>`}</div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
   }).join('');
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'); if(!b) return; catFilter=b.dataset.f; document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderCatalogo(); });
