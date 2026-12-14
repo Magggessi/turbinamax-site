@@ -93,6 +93,12 @@ table.tb{width:100%;border-collapse:collapse}
 .ref h3{font-size:22px}.ref p{color:#C9D3EA}
 .ref .big{font-size:44px;font-weight:800;color:#fff}
 .ref .big small{font-size:16px;color:#C9D3EA;font-weight:600}
+.recruit{background:linear-gradient(135deg,var(--red),#B5121B);color:#fff;border:0;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.recruit .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;margin-bottom:10px}
+.recruit h2{color:#fff;margin:0 0 8px}.recruit p{color:#FFE3E4;margin:0}
+.recruit .big{font-size:64px;font-weight:800;color:#fff;line-height:1}.recruit .big small{font-size:20px;color:#FFE3E4;font-weight:700}
+.recruit .btn.light{background:#fff;color:var(--red);border:0}
+@media(max-width:720px){.recruit{grid-template-columns:1fr}.recruit .big{font-size:52px}}
 .rank li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rank li:last-child{border-bottom:0}
 .rank ol{list-style:none;margin:0;padding:0}
@@ -195,13 +201,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div></section>
 
+  <section class="s" style="padding-top:0" id="recSec"><div class="wrap">
+    <div class="card recruit">
+      <div>
+        <span class="tag">Maior prêmio do programa</span>
+        <h2>Indique um novo corretor associado</h2>
+        <p>Conhece alguém com perfil para a carreira imobiliária? Quando a pessoa que você indicou assinar o <b>contrato de corretor associado</b>, os pontos são seus. Vale para clientes, parceiros, amigos da casa e corretores.</p>
+      </div>
+      <div>
+        <div class="big" id="recPts">1.000 <small>pts</small></div>
+        <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn light" id="ctaRec" target="_blank" rel="noopener" href="#">Indicar um corretor</a><button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" data-open="signup">Quero participar</button></div>
+      </div>
+    </div>
+  </div></section>
+
   <section class="s" style="padding-top:0"><div class="wrap grid2">
     <div class="card ref">
       <h3>Indique e ganhe</h3>
       <p>Para clientes, parceiros e amigos da casa.</p>
       <div class="big" id="refPts1">400 <small>pts</small></div>
       <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>Captação com Representação Exclusiva (CRE)</b>.</p>
-      <div class="big" id="refPts2">400 <small>pts</small></div>
+      <div class="big" id="refPts2">1.000 <small>pts</small></div>
       <p style="margin-top:2px">quando a pessoa que você indicou assinar o <b>contrato de corretor associado</b>.</p>
       <div class="big" id="refPts3">400 <small>pts</small></div>
       <p style="margin-top:2px">quando o <b>comprador</b> que você indicou concluir a compra do imóvel.</p>
@@ -227,7 +247,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   <section class="s" style="padding-top:0"><div class="wrap">
     <h2>Tabela de pontos dos corretores</h2>
-    <p class="sub">Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF).</p>
+    <p class="sub">Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
     <div class="card"><table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table></div>
   </div></section>
 
@@ -254,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <footer>
   <div class="wrap">
-    <div><b>TURBINA MAX 2.0</b> · Programa de pontos.<br>Regulamento vigente atualizado em 13 de dezembro de 2026. Cada agência participante faz a aprovação dos pontos da sua equipe.</div>
+    <div><b>TURBINA MAX 2.0</b> · Programa de pontos.<br>Regulamento vigente atualizado em 14 de dezembro de 2026. Cada agência participante faz a aprovação dos pontos da sua equipe. Os pontos valem por 12 meses e o programa pode ser alterado ou encerrado a qualquer momento, conforme o <a href="sobre.html#regras" style="color:inherit;font-weight:600">regulamento</a>.</div>
     <div>Pontos não são convertidos em dinheiro: são trocados por prêmios e benefícios de parceiros.<br><a href="sobre.html">Sobre</a> · <a href="sobre.html#resgate">Política de resgate</a> · <a href="sobre.html#privacidade">Política de privacidade</a></div>
   </div>
 </footer>
@@ -427,13 +447,18 @@ async function loadPublic(){
   const ind = pub.indicacoes || [];
   if (ind[0]) $('#refPts1').innerHTML = `${fmt(ind[0].pontos)} <small>pts</small>`;
   if (ind[1]) $('#refPts2').innerHTML = `${fmt(ind[1].pontos)} <small>pts</small>`;
+  const prof = ind.find(i => i.codigo === 'indicacao_profissional') || ind[1];
+  const assoc = (pub.acoes||[]).find(a => /^Indicação de novo associado/.test(a.nome));
+  const recPts = Math.max(prof ? prof.pontos : 0, assoc ? assoc.pontos : 0);
+  if (recPts) $('#recPts').innerHTML = `${fmt(recPts)} <small>pts</small>`;
+  if (pub.agencia.whatsapp) $('#ctaRec').href = waLink('Oi, Maxia! Quero indicar um novo corretor no TURBINA MAX.'); else $('#ctaRec').classList.add('hidden');
   const comp = ind.find(i => i.codigo === 'indicacao_comprador');
   if (comp) $('#refPts3').innerHTML = `${fmt(comp.pontos)} <small>pts</small>`;
   const deal = ind.find(i => i.codigo === 'negocio_fechado');
   if (deal) $('#dealPts').innerHTML = `${fmt(deal.pontos)} <small>pts</small>`;
   if (!deal || !pub.agencia.whatsapp) $('#dealSec').classList.add('hidden');
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
-  $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr><td>${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
+  $('#pointsTable').innerHTML = (pub.acoes||[]).map(a => `<tr${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer') $('#agencyCard').classList.add('hidden');
 }
@@ -531,7 +556,7 @@ function render(){
   }
 
   if (tab === 'indicar') {
-    const p1 = me.indicacoes.find(i=>i.codigo==='indicacao_cliente')?.pontos ?? 400, p2 = me.indicacoes.find(i=>i.codigo==='indicacao_profissional')?.pontos ?? 400, pDeal = me.indicacoes.find(i=>i.codigo==='negocio_fechado')?.pontos, p3 = me.indicacoes.find(i=>i.codigo==='indicacao_comprador')?.pontos ?? 400;
+    const p1 = me.indicacoes.find(i=>i.codigo==='indicacao_cliente')?.pontos ?? 400, p2 = me.indicacoes.find(i=>i.codigo==='indicacao_profissional')?.pontos ?? 1000, pDeal = me.indicacoes.find(i=>i.codigo==='negocio_fechado')?.pontos, p3 = me.indicacoes.find(i=>i.codigo==='indicacao_comprador')?.pontos ?? 400;
     v.innerHTML = `<div class="card" style="max-width:640px">
       <h3 style="font-size:20px">Indicar alguém</h3>
       <p class="hint">Os pontos ficam pendentes e são efetivados quando o contrato for assinado (captação, compra ou contrato de associado).</p>
@@ -575,7 +600,7 @@ function render(){
 
   if (tab === 'premios') {
     const rs = me.resgates || [];
-    v.innerHTML = `<div class="card"><h3 style="font-size:20px">Prêmios</h3><p class="hint">Seu saldo: <b>${fmt(me.saldo)} pts</b>. Ao resgatar, os pontos são debitados e a equipe combina a entrega com você. Pontos não são trocados por dinheiro.</p><div id="cat"><div class="empty">Carregando…</div></div></div>
+    v.innerHTML = `<div class="card"><h3 style="font-size:20px">Prêmios</h3><p class="hint">Seu saldo: <b>${fmt(me.saldo)} pts</b>. Ao resgatar, os pontos são debitados e a equipe combina a entrega com você. Pontos não são trocados por dinheiro e valem por 12 meses depois de aprovados: use antes de vencer.</p><div id="cat"><div class="empty">Carregando…</div></div></div>
       ${rs.length?`<div class="card" style="margin-top:16px"><h3 style="font-size:18px">Meus resgates</h3><div class="list">${rs.map(x=>`<div class="it"><div class="t"><b>${esc(x.premio||'Prêmio')}</b><span>#${x.numero} · ${fdate(x.data)}</span></div><div style="text-align:right"><div class="pts">−${fmt(x.pontos)}</div><span class="chip ${x.status}">${esc({solicitado:'aguardando entrega',entregue:'entregue',cancelado:'cancelado'}[x.status]||x.status)}</span></div></div>`).join('')}</div></div>`:''}`;
     api('/catalogo').then(r => {
       const el=$('#cat'); if(!el) return;
