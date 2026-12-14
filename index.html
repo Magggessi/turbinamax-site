@@ -49,6 +49,8 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .btn.red{background:var(--red);color:#fff}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.wa{background:#1FAF55;color:#fff}
+.btn.wa .mxp{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}.btn.wa.sm .mxp{width:22px;height:22px}.mxband{display:flex;gap:16px;align-items:center;background:#F0FBF4;border:1px solid #BFE8CD;border-radius:18px;padding:16px 18px}.mxband img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(16,24,43,.18);flex:none}.mxband h3{margin:0 0 4px;font-family:Manrope,Inter,sans-serif;font-size:19px;color:var(--navy)}.mxband p{margin:0 0 10px;color:var(--muted);font-size:14.5px;line-height:1.45}@media(max-width:560px){.mxband{flex-direction:column;align-items:flex-start}}
+
 .btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
 .btn[disabled]{opacity:.55;cursor:default}
 label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
@@ -220,12 +222,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <p class="lead"><b>TURBINA MAX 2.0 é um programa de pontos</b> para imobiliárias<span id="agLine"></span>. Corretores, clientes e parceiros acumulam pontos, acompanham o saldo pelo site ou pelo WhatsApp e trocam por prêmios e brindes. Pontos não são convertidos em dinheiro.</p>
         <div class="ctas">
           <button class="btn primary" data-open="login">Ver meu saldo</button>
-          <a class="btn wa" id="ctaWa" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Quero%20indicar%20algu%C3%A9m%20no%20TURBINA%20MAX.">Indicar pelo WhatsApp</a>
+          <a class="btn wa" id="ctaWa" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Quero%20indicar%20algu%C3%A9m%20no%20TURBINA%20MAX.">Indicar pela MaxIA no WhatsApp</a>
         </div>
       </div>
       <img class="logo" src="logo-2.jpg" alt="TURBINA MAX 2.0">
     </div>
   </div>
+
+  <section class="s" style="padding-top:8px;padding-bottom:0"><div class="wrap">
+    <div class="mxband">
+      <img src="img/maxia.webp" alt="MaxIA, atendente de IA da REMAX Influencer">
+      <div>
+        <h3>Faça tudo pelo WhatsApp com a MaxIA</h3>
+        <p>Cadastre-se, indique, registre seus pontos e resgate sua premiação direto com a MaxIA no WhatsApp. Ela é integrada à plataforma do TURBINA MAX e atende você na hora.</p>
+        <a class="btn wa" id="ctaMx" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Quero%20participar%20do%20TURBINA%20MAX.">Falar com a MaxIA no WhatsApp</a>
+      </div>
+    </div>
+  </div></section>
 
   <section class="s"><div class="wrap">
     <h2>Como funciona</h2>
@@ -279,7 +292,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <p class="sub" style="margin-bottom:0">Clientes que compraram ou venderam imóvel com a imobiliária ganham pontos e trocam por um <b>brinde exclusivo</b>. É só contar para a MaxIA qual foi o imóvel; a equipe confirma e os pontos entram no seu saldo.</p>
       </div>
       <div><div class="big" id="dealPts">400 <small>pts</small></div>
-        <div class="row" style="margin-top:12px"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Comprei%2Fvendi%20im%C3%B3vel%20com%20voc%C3%AAs%20e%20quero%20meus%20pontos%20no%20TURBINA%20MAX.">Informar meu negócio</a><button class="btn ghost" data-open="signup">Cadastrar</button></div></div>
+        <div class="row" style="margin-top:12px"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Comprei%2Fvendi%20im%C3%B3vel%20com%20voc%C3%AAs%20e%20quero%20meus%20pontos%20no%20TURBINA%20MAX.">Informar meu negócio à MaxIA</a><button class="btn ghost" data-open="signup">Cadastrar</button></div></div>
     </div>
   </div></section>
 
@@ -535,7 +548,7 @@ async function loadPublic(){
   pub = await api('/public?agencia=' + encodeURIComponent(agencySlug));
   if (!pub.ok) { if (agencySlug !== 'remax-influencer') { agencySlug='remax-influencer'; LS.set('tm_agencia', agencySlug); return loadPublic(); } return; }
   if (params.get('agencia')) $('#agLine').textContent = ' · ' + pub.agencia.nome;
-  $('#ctaWa').href = waLink('Oi, Maxia! Quero indicar alguém no TURBINA MAX.');
+  $('#ctaWa').href = waLink('Oi, Maxia! Quero indicar alguém no TURBINA MAX.'); $('#ctaMx').href = waLink('Oi, Maxia! Quero participar do TURBINA MAX.'); if (!pub.agencia.whatsapp) $('#ctaMx').closest('section').classList.add('hidden');
   if (!pub.agencia.whatsapp) $('#ctaWa').classList.add('hidden');
   const ind = pub.indicacoes || [];
   if (ind[0]) $('#refPts1').innerHTML = `${fmt(ind[0].pontos)} <small>pts</small>`;
@@ -893,6 +906,9 @@ async function boot(){
 }
 boot();
 })();
+
+// foto da MaxIA em todos os botões verdes de WhatsApp
+(function(){ const add=()=>document.querySelectorAll('a.btn.wa:not([data-mx])').forEach(a=>{ a.dataset.mx='1'; const i=document.createElement('img'); i.className='mxp'; i.src='img/maxia.webp'; i.alt=''; a.prepend(i); }); add(); new MutationObserver(add).observe(document.body,{childList:true,subtree:true}); })();
 </script>
 </body>
 </html>
