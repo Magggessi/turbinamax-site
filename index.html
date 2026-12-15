@@ -659,6 +659,12 @@ async function loadPublic(){
   } catch (e) {}
   if (pub.ranking && pub.ranking.length) $('#rankList').innerHTML = pub.ranking.map(r => `<li><span class="pos">${r.posicao}º</span>${avatar(r.foto, r.nome)}<span class="nm">${esc(r.nome)}</span><span class="pts">${fmt(r.pontos)}</span></li>`).join('');
   if (agencySlug !== 'remax-influencer' && !genericHome) { $('#agencyCard').classList.add('hidden'); $('#catSec').classList.add('hidden'); }
+  if (agencySlug !== 'remax-influencer' && !genericHome) {
+    // piloto: nas outras agências a indicação é feita pelo cadastro do site, que já registra na agência certa
+    const toSignup = (el, txt) => { if (!el) return; const bt = document.createElement('button'); bt.className = el.className.replace(/\bwa\b/,'primary').replace(/\bhidden\b/,''); bt.type='button'; bt.dataset.open='signup'; bt.textContent = txt; el.replaceWith(bt); };
+    toSignup($('#ctaWa'), 'Quero participar e indicar'); toSignup($('#ctaRec'), 'Indicar um corretor');
+    $('#ctaMx').closest('section').classList.add('hidden'); $('#dealSec').classList.add('hidden');
+  }
   if (genericHome) {
     $('#rankCard').classList.add('hidden'); $('#dealSec').classList.add('hidden');
     $('#agencyCard').classList.remove('hidden');
