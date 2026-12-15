@@ -494,8 +494,11 @@ const PERFIS = [
   ['outro','Amigo da casa / outro'],
 ];
 function signupModal(){
-  const agLabel = params.get('agencia') && pub?.agencia?.nome ? `<p class="hint">${esc(pub.agencia.nome)}</p>` : '';
-  openModal(`<h3>Participar do TURBINA MAX</h3>${agLabel}
+  const agHint = params.get('agencia') && pub?.agencia?.nome ? `<p class="hint">${esc(pub.agencia.nome)}</p>` : '';
+  const agFields = genericHome ? `<label class="f" for="suAgN">Qual agência te apresentou o programa?</label><input class="in" id="suAgN" placeholder="Nome, ex.: REMAX Influencer">
+    <label class="f" for="suAgB">Bairro da agência</label><input class="in" id="suAgB" placeholder="Ex.: Cascadura">
+    <p class="mini" style="margin:6px 0 0">Se não lembrar o nome, o bairro já ajuda ("é a REMAX de Cascadura").</p><div id="suAgPick"></div>` : '';
+  openModal(`<h3>Participar do TURBINA MAX</h3>${agHint}${agFields}
     <label class="f" for="suName">Nome completo</label><input class="in" id="suName" autocomplete="name">
     <label class="f" for="suPhone">Celular com DDD (WhatsApp)</label><input class="in" id="suPhone" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999">
     <label class="f" for="suEmail">E-mail <span class="hint">(opcional)</span></label><input class="in" id="suEmail" type="email" autocomplete="email">
@@ -505,17 +508,36 @@ function signupModal(){
     <div id="suMsg"></div>
     <button class="btn primary" style="width:100%;margin-top:16px" id="suGo">Cadastrar</button>`);
   maskPhone($('#suPhone'));
+  let agEscolhida = null;   // na home: agência encontrada pelo nome ou bairro e confirmada pela pessoa
+  const nz = (t) => String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  async function acharAgencia(){
+    const n = nz($('#suAgN').value).replace(/^re ?max\s*/,''), b = nz($('#suAgB').value);
+    if (!n && !b) { $('#suAgPick').innerHTML = `<div class="msg err">Informe o nome ou o bairro da agência.</div>`; return null; }
+    let lista = [];
+    try { const rr = await fetch('https://awatbgmaswrxuycrabvp.supabase.co/rest/v1/tm_agencias_publico?select=slug,nome,bairro,cidade,rotulo', { headers: { apikey: 'sb_publishable_rsq2-ZRYqqe4p95sRMwRvg_yyBL_gGB' } }); if (rr.ok) lista = await rr.json(); } catch (e) {}
+    const achadas = (Array.isArray(lista) ? lista : []).filter(a => {
+      const an = nz(a.nome).replace(/^re ?max\s*/,''), ab = nz(a.bairro), ac = nz(a.cidade);
+      const okN = n && an && (an.includes(n) || n.includes(an));
+      const okB = b && ab && (ab === b || ab.includes(b) || b.includes(ab) || (ac && b === ac && !ab));
+      return okN || okB;
+    });
+    if (!achadas.length) { $('#suAgPick').innerHTML = `<div class="msg warn">Não encontramos essa agência no programa. Peça ao corretor que te apresentou o programa o link da agência dele.</div>`; return null; }
+    $('#suAgPick').innerHTML = `<div class="msg info">${achadas.length===1?'É esta agência?':'Qual destas?'}<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${achadas.map(a=>`<button class="btn ghost sm" type="button" data-ag="${esc(a.slug)}">${esc(a.rotulo)}</button>`).join('')}</div></div>`;
+    return new Promise(res => $('#suAgPick').querySelectorAll('[data-ag]').forEach(bt => bt.onclick = () => { const a = achadas.find(x=>x.slug===bt.dataset.ag); $('#suAgPick').innerHTML = `<div class="msg ok">Agência: <b>${esc(a.rotulo)}</b></div>`; res(a); }));
+  }
   $('#suGo').onclick = async () => {
+    if (genericHome && !agEscolhida) { agEscolhida = await acharAgencia(); if (!agEscolhida) return; }
     const celular = $('#suPhone').value;
     const perfil = PERFIS[Number($('#suPerfil').value)] || PERFIS[0];
-    const body = { agencia: agencySlug, tipo: perfil[0], nome: $('#suName').value, celular, empresa: perfil[1], email: $('#suEmail').value, aceite: $('#suOk').checked };
+    const body = { agencia: agEscolhida ? agEscolhida.slug : agencySlug, tipo: perfil[0], nome: $('#suName').value, celular, empresa: perfil[1], email: $('#suEmail').value, aceite: $('#suOk').checked };
     $('#suGo').disabled = true;
     const r = await api('/auth/signup', { body });
     $('#suGo').disabled = false;
     if (!r.ok) { $('#suMsg').innerHTML = `<div class="msg err">${esc(errMsg(r.erro))}</div>`; return; }
+    if (agEscolhida) { LS.set('tm_agencia', agEscolhida.slug); agLabel = agEscolhida.rotulo; }
     const note = r.status === 'pendente' ? '<div class="msg warn">Cadastro de corretor recebido! Você já pode entrar; a gestão vai aprovar seu acesso para registrar ações.</div>' : '';
     if (r.codigo_enviado) codeModal(celular, note);
-    else openModal(`<h3>Cadastro feito! 🎉</h3>${note}<div class="msg info">Para entrar, peça seu link de acesso à MaxIA no WhatsApp. O envio automático de código está sendo ativado.</div><a class="btn wa" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="${waLink('Oi, Maxia! Acabei de me cadastrar no TURBINA MAX e quero o link do meu painel.')}">Pedir link à MaxIA</a>`);
+    else openModal(`<h3>Cadastro feito! 🎉</h3>${note}<div class="msg info">Para entrar, peça seu link de acesso à MaxIA no WhatsApp. O envio automático de código está sendo ativado.</div><a class="btn wa" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="${waLink(agEscolhida ? `Oi, Maxia! Acabei de me cadastrar no TURBINA MAX pela ${agEscolhida.rotulo} e quero o link do meu painel.` : 'Oi, Maxia! Acabei de me cadastrar no TURBINA MAX e quero o link do meu painel.')}">Pedir link à MaxIA</a>`);
   };
 }
 
@@ -601,7 +623,7 @@ function renderCatalogo(){
   g.innerHTML=list.map(i=>{
     const link=i.u?STORE+i.u:STORE+'/produtos';
     const wa=waLink(`Oi, Maxia! Quero trocar meus pontos do TURBINA MAX por: ${i.n}.`);
-    return `<div class="cat-it"><div class="im${i.img?' ph':''}"><span class="tg">${i.t==='store'?'REMAX Store':i.t==='vale'?'Vale-presente':'Material gráfico'}</span>${i.b?'<span class="tg brk">Só corretores</span>':''}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:`<svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg>`}</div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
+    return `<div class="cat-it"><div class="im${i.img?' ph':''}"><span class="tg">${i.t==='store'?'REMAX Store':i.t==='vale'?'Vale-presente':'Material gráfico'}</span>${i.b?'<span class="tg brk">Só corretores</span>':''}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:`<svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg>`}</div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row">${genericHome?`<button class="btn primary sm" type="button" data-open="login">Entrar para trocar</button>`:`<a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>`}${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
   }).join('');
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'); if(!b) return; catFilter=b.dataset.f; document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderCatalogo(); });
