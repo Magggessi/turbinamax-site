@@ -90,6 +90,7 @@ section.s{padding:56px 0}
 section.s h2{font-size:clamp(24px,3.4vw,34px);color:var(--navy);font-weight:800}
 section.s .sub{color:var(--muted);margin:8px 0 24px;max-width:640px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.prow .v{font-family:Manrope,Inter,sans-serif;font-weight:800;color:var(--blue);font-size:20px;white-space:nowrap}.prow .v small{font-size:12px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
 .step .n{font-family:Manrope;font-weight:800;color:var(--blue);font-size:14px}
@@ -278,19 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div></section>
 
-  <section class="s" style="padding-top:0"><div class="wrap grid2">
-    <div class="card ref">
-      <span class="aud all">Clientes, parceiros e amigos</span>
-      <h3>Indique e ganhe</h3>
-      <p>Quem não é corretor também pontua: indique e acompanhe pelo site ou pela MaxIA.</p>
-      <div class="big" id="refPts1">400 <small>pts</small></div>
-      <p style="margin-top:2px">quando o proprietário que você indicou assinar a <b>Captação com Representação Exclusiva (CRE)</b>.</p>
-      <div class="big" id="refPts2">1.000 <small>pts</small></div>
-      <p style="margin-top:2px">quando a pessoa que você indicou assinar o <b>contrato de corretor associado</b>.</p>
-      <div class="big" id="refPts3">400 <small>pts</small></div>
-      <p style="margin-top:2px">quando o <b>comprador</b> que você indicou concluir a compra do imóvel.</p>
-      <div class="row" style="margin-top:14px"><button class="btn red" data-open="signup">Quero participar</button></div>
-    </div>
+  <section class="s" style="padding-top:0"><div class="wrap">
     <div class="card rank" id="rankCard">
       <h3 style="font-size:20px">Ranking dos corretores</h3>
       <p class="mini" style="margin:4px 0 8px">Temporada atual</p>
@@ -298,30 +287,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div></section>
 
-  <section class="s" style="padding-top:0" id="dealSec"><div class="wrap">
-    <div class="card deal" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center">
-      <div>
-        <span class="aud all">Clientes, parceiros e amigos</span>
-        <h2>Comprou ou vendeu com a gente?</h2>
-        <p class="sub" style="margin-bottom:0">Clientes que compraram ou venderam imóvel com a imobiliária ganham pontos e trocam por um <b>brinde exclusivo</b>. É só contar para a MaxIA qual foi o imóvel; a equipe confirma e os pontos entram no seu saldo.</p>
+  <section class="s" style="padding-top:0" id="pontosSec"><div class="wrap">
+    <h2>Quanto vale cada ação</h2>
+    <p class="sub">Dois quadros, cada um com as ações de quem participa. Algumas ações valem para os dois e aparecem nos dois quadros. Os pontos valem por 12 meses depois de aprovados.</p>
+    <div class="grid2" style="align-items:start">
+      <div class="card ref" id="boxAmigos">
+        <span class="aud all">Amigos e parceiros</span>
+        <h3 style="font-size:20px">Para quem não é corretor</h3>
+        <p class="mini" style="margin:4px 0 6px">Clientes, parceiros e amigos pontuam indicando e quando fecham negócio com a imobiliária.</p>
+        <div class="prow"><div>Indicar um <b>proprietário</b> que assina contrato de exclusividade para a imobiliária vender ou alugar o imóvel</div><b class="v" id="refPts1">400 <small>pts</small></b></div>
+        <div class="prow"><div>Indicar um <b>comprador</b> que fecha a compra do imóvel</div><b class="v" id="refPts3">400 <small>pts</small></b></div>
+        <div class="prow"><div>Indicar alguém que assina o contrato para <b>virar corretor associado</b></div><b class="v" id="refPts2">1.000 <small>pts</small></b></div>
+        <div class="prow" id="dealRow"><div><b>Comprou ou vendeu um imóvel com a imobiliária?</b> Informe à MaxIA e a equipe confirma. Vale um brinde exclusivo.</div><b class="v" id="dealPts">400 <small>pts</small></b></div>
+        <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Comprei%2Fvendi%20im%C3%B3vel%20com%20voc%C3%AAs%20e%20quero%20meus%20pontos%20no%20TURBINA%20MAX.">Falar com a MaxIA</a><button class="btn ghost" data-open="signup">Quero participar</button></div>
       </div>
-      <div><div class="big" id="dealPts">400 <small>pts</small></div>
-        <div class="row" style="margin-top:12px"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Comprei%2Fvendi%20im%C3%B3vel%20com%20voc%C3%AAs%20e%20quero%20meus%20pontos%20no%20TURBINA%20MAX.">Informar meu negócio à MaxIA</a><button class="btn ghost" data-open="signup">Cadastrar</button></div></div>
+      <div class="card" id="boxCorretores">
+        <span class="aud brk">Corretores</span>
+        <h3 style="font-size:20px">Para corretores da equipe</h3>
+        <p class="mini" style="margin:4px 0 6px">Ações do dia a dia da equipe. Algumas exigem comprovante (foto ou PDF).</p>
+        <table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table>
+        <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost hidden" id="ptMore" type="button">Ver mais</button></div>
+      </div>
     </div>
-  </div></section>
-
-  <section class="s" style="padding-top:0"><div class="wrap">
-    <span class="aud brk">Somente corretores</span>
-    <h2>Tabela de pontos dos corretores</h2>
-    <p class="sub">Estas ações valem só para corretores da equipe. Clientes, parceiros e amigos pontuam pelas indicações e pelo negócio fechado, nos quadros acima. Regulamento vigente. Algumas ações exigem comprovante (foto ou PDF). Os pontos valem por 12 meses depois de aprovados.</p>
-    <div class="card"><table class="tb" id="pointsTable"><tr><td class="empty">Carregando…</td></tr></table></div>
-    <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost hidden" id="ptMore" type="button">Ver mais</button></div>
   </div></section>
 
   <section class="s" style="padding-top:0" id="catSec"><div class="wrap">
     <h2>Troque seus pontos</h2>
     <p class="sub">Catálogo de prêmios com itens da REMAX Store e do material gráfico da imobiliária, já convertidos em pontos do programa. Uniformes, material gráfico e pins da REMAX são exclusivos para corretores; os demais itens valem para clientes, parceiros e amigos. Pontos não são trocados por dinheiro.</p>
     <div class="cat-grid" id="catGrid"></div>
+    <div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost hidden" id="catMore" type="button"></button></div>
     <p class="mini" style="margin-top:14px">Fotos da REMAX Store e imagens ilustrativas no material gráfico. A disponibilidade depende de estoque e a equipe combina a entrega ou a retirada com você. Os itens da REMAX Store seguem os preços do site da loja em 14/12/2026 e todos os itens da loja e do material gráfico incluem o frete do pedido; a pontuação pode ser ajustada a qualquer momento. Valores em pontos são referências do catálogo e não têm valor em dinheiro.</p>
     <div class="card" style="margin-top:14px;padding:14px 16px"><b>Quer um item que não está no catálogo?</b><p class="mini" style="margin:4px 0 0">Escolha o produto na loja da REMAX Store (os preços lá são em reais, só para referência). Depois envie o link e o nome do produto para a MaxIA pelo WhatsApp: ela informa quantos pontos são necessários para a troca, e a equipe confirma o valor e combina a entrega ou a retirada.</p></div>
     <div class="row" style="margin-top:10px"><a class="btn ghost" href="https://www.remaxstore.com.br/produtos" target="_blank" rel="noopener">Ver a loja (só vitrine)</a></div>
@@ -617,16 +611,22 @@ const CATALOGO = [
   {t:'vale',ic:'vale',n:'2 ingressos de cinema',p:700,nt:'Vale-presente digital, limitado ao valor de R$ 50'},
 ];
 let catFilter='all';
+let catAll=false;
 function renderCatalogo(){
   const g=$('#catGrid'); if(!g) return;
-  const list=CATALOGO.filter(i=>catFilter==='all'||(catFilter==='brk'?i.b:catFilter==='pub'?!i.b:i.t===catFilter)).sort((a,b)=>a.p-b.p);
-  g.innerHTML=list.map(i=>{
+  const list=CATALOGO.filter(i=>catFilter==='all'||(catFilter==='brk'?i.b:catFilter==='pub'?!i.b:i.t===catFilter));
+  // ordem aleatória que muda com o tempo (a cada 4 horas), para não aparecerem sempre os mesmos itens
+  let seed=Math.floor(Date.now()/(4*3600*1000))>>>0; const rnd=()=>{ seed=(seed+0x6D2B79F5)>>>0; let t=seed; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+  for(let k=list.length-1;k>0;k--){ const j=Math.floor(rnd()*(k+1)); [list[k],list[j]]=[list[j],list[k]]; }
+  const total=list.length, LIM=12, shown=catAll?list:list.slice(0,LIM);
+  const mb=$('#catMore'); if(mb){ mb.classList.toggle('hidden', total<=LIM); mb.textContent=catAll?'Mostrar menos':`Ver todos os ${total} itens`; }
+  g.innerHTML=shown.map(i=>{
     const link=i.u?STORE+i.u:STORE+'/produtos';
     const wa=waLink(`Oi, Maxia! Quero trocar meus pontos do TURBINA MAX por: ${i.n}.`);
     return `<div class="cat-it"><div class="im${i.img?' ph':''}"><span class="tg">${i.t==='store'?'REMAX Store':i.t==='vale'?'Vale-presente':'Material gráfico'}</span>${i.b?'<span class="tg brk">Só corretores</span>':''}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:`<svg aria-hidden="true"><use href="#ic-${i.ic}"/></svg>`}</div><h4>${esc(i.n)}</h4><div class="nt">${esc(i.nt||'')}</div><div class="pp">${fmt(i.p)} <small>pts</small></div><div class="row">${genericHome?`<button class="btn primary sm" type="button" data-open="login">Entrar para trocar</button>`:`<a class="btn wa sm" target="_blank" rel="noopener" href="${wa}">Quero trocar</a>`}${i.t==='store'?`<a class="lk" target="_blank" rel="noopener" href="${link}">Ver na loja</a>`:''}</div></div>`;
   }).join('');
 }
-document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'); if(!b) return; catFilter=b.dataset.f; document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderCatalogo(); });
+document.addEventListener('click',e=>{ if(e.target.closest('#catMore')){ catAll=!catAll; renderCatalogo(); return; } const b=e.target.closest('#catSeg button'); if(!b) return; catFilter=b.dataset.f; document.querySelectorAll('#catSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderCatalogo(); });
 
 // ---------- página pública ----------
 async function loadPublic(){
@@ -648,7 +648,7 @@ async function loadPublic(){
   if (comp) $('#refPts3').innerHTML = `${fmt(comp.pontos)} <small>pts</small>`;
   const deal = ind.find(i => i.codigo === 'negocio_fechado');
   if (deal) $('#dealPts').innerHTML = `${fmt(deal.pontos)} <small>pts</small>`;
-  if (!deal || !pub.agencia.whatsapp) $('#dealSec').classList.add('hidden');
+  if (!deal || !pub.agencia.whatsapp) $('#dealRow').classList.add('hidden');
   else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
   $('#pointsTable').innerHTML = (pub.acoes||[]).map((a,i) => `<tr class="${i>=5?'ptx hidden':''}"${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   { const extra = document.querySelectorAll('#pointsTable tr.ptx'); const mb = $('#ptMore'); mb.classList.toggle('hidden', !extra.length); mb.textContent = `Ver mais (${extra.length})`; mb.dataset.open = ''; mb.onclick = () => { const open = mb.dataset.open === '1'; extra.forEach(r => r.classList.toggle('hidden', open)); mb.dataset.open = open ? '' : '1'; mb.textContent = open ? `Ver mais (${extra.length})` : 'Ver menos'; }; }
@@ -663,10 +663,10 @@ async function loadPublic(){
     // piloto: nas outras agências a indicação é feita pelo cadastro do site, que já registra na agência certa
     const toSignup = (el, txt) => { if (!el) return; const bt = document.createElement('button'); bt.className = el.className.replace(/\bwa\b/,'primary').replace(/\bhidden\b/,''); bt.type='button'; bt.dataset.open='signup'; bt.textContent = txt; el.replaceWith(bt); };
     toSignup($('#ctaWa'), 'Quero participar e indicar'); toSignup($('#ctaRec'), 'Indicar um corretor');
-    $('#ctaMx').closest('section').classList.add('hidden'); $('#dealSec').classList.add('hidden');
+    $('#ctaMx').closest('section').classList.add('hidden'); $('#dealRow').classList.add('hidden');
   }
   if (genericHome) {
-    $('#rankCard').classList.add('hidden'); $('#dealSec').classList.add('hidden');
+    $('#rankCard').classList.add('hidden');
     $('#agencyCard').classList.remove('hidden');
     const nt = $('#homeNote'); if (nt) nt.classList.remove('hidden');
     // a home só explica o programa e recebe franquias: indicação, cadastro e MaxIA ficam nas páginas das agências
