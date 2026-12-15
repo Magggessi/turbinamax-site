@@ -273,6 +273,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <div>
         <div class="big" id="recPts">1.000 <small>pts</small></div>
         <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn light" id="ctaRec" target="_blank" rel="noopener" href="#">Indicar um corretor</a><button class="btn ghost" data-open="signup">Quero participar</button></div>
+        <p class="mini hidden homeOnly" style="margin-top:12px">Para indicar, peça ao corretor que te apresentou o programa o link da agência dele.</p>
       </div>
     </div>
   </div></section>
@@ -327,7 +328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div></section>
 
   <section class="s" style="padding-top:0"><div class="wrap">
-    <p class="mini hidden" id="homeNote" style="margin:0 0 14px;text-align:center">Já participa? Acesse pelo endereço da sua agência (por exemplo, turbinamax.com.br/nome-da-agencia) para ver o ranking e os prêmios dela. Se não souber o endereço, peça ao gestor da sua agência.</p>
+    <p class="mini hidden" id="homeNote" style="margin:0 0 14px;text-align:center">Já participa ou quer indicar alguém? Peça ao corretor que te apresentou o programa o link da agência dele. Indicações, saldo e atendimento são feitos pela página de cada agência participante.</p>
     <div class="card" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center" id="agencyCard">
       <div>
         <h2>Use o TURBINA MAX na sua agência</h2>
@@ -382,7 +383,8 @@ const ERR = {
   cadastro_pendente:'Seu cadastro está aguardando aprovação da gestão.', aceite_obrigatorio:'É preciso aceitar os termos para participar.', agencia_indisponivel:'Esta agência ainda não está ativa.',
   sessao_expirada:'Sua sessão expirou. Entre de novo.', email_invalido:'E-mail inválido.', dados_invalidos:'Confira os dados.', erro_interno:'Algo deu errado. Tente de novo.', sem_conexao:'Não consegui falar com o servidor. Confira sua internet e tente de novo.', acesso_bloqueado:'Seu acesso está bloqueado. Fale com a gestão da sua agência.', agencia_nao_encontrada:'Agência não encontrada.'
 };
-const errMsg = (e) => ERR[e] || 'Algo deu errado. Tente de novo.';
+ERR.ja_indicado_outra_agencia = 'Essa pessoa já foi indicada por outra agência participante. Pelo regulamento, vale o primeiro registro por 90 dias.';
+const errMsg = (e) => ERR[e] || (String(e||'').includes('ja_indicado_outra_agencia') ? ERR.ja_indicado_outra_agencia : 'Algo deu errado. Tente de novo.');
 
 let session = LS.get('tm_session');
 const params = new URLSearchParams(location.search);
@@ -405,7 +407,20 @@ async function api(path, opts={}) {
   return j;
 }
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.add('hidden'),3200); }
-function waLink(text){ const n = (pub && pub.agencia && pub.agencia.whatsapp) || MAXIA_DEFAULT; return `https://wa.me/${n}?text=${encodeURIComponent(text)}`; }
+let agLabel = '';   // "REMAX Nome (Bairro, Cidade, UF)"
+function waLink(text){
+  const n = (pub && pub.agencia && pub.agencia.whatsapp) || MAXIA_DEFAULT;
+  // nas páginas das agências a mensagem já diz de onde a pessoa veio, para a MaxIA saber a origem
+  if (routeAgency && agLabel) text = `Oi, Maxia! Vim pela página da ${agLabel}. ` + String(text).replace(/^Oi,\s*Maxia!\s*/i, '');
+  return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+}
+async function loadAgLabel(){
+  agLabel = (pub && pub.agencia && (pub.agencia.rotulo || pub.agencia.nome)) || '';
+  try {
+    const rr = await fetch('https://awatbgmaswrxuycrabvp.supabase.co/rest/v1/tm_agencias_publico?slug=eq.'+encodeURIComponent(agencySlug)+'&select=rotulo', { headers: { apikey: 'sb_publishable_rsq2-ZRYqqe4p95sRMwRvg_yyBL_gGB' } });
+    if (rr.ok) { const j = await rr.json(); if (Array.isArray(j) && j[0] && j[0].rotulo) agLabel = j[0].rotulo; }
+  } catch (e) {}
+}
 
 // ---------- modal ----------
 function openModal(html){ $('#modalBody').innerHTML = html; $('#modal').classList.remove('hidden'); const f=$('#modalBody input'); if(f) setTimeout(()=>f.focus(),50); }
@@ -506,9 +521,21 @@ function signupModal(){
 
 function agencyModal(){
   openModal(`<h3>Cadastrar minha agência</h3>
+    <p class="hint">Este cadastro é para gestores de franquias e imobiliárias que querem usar o TURBINA MAX com a equipe.</p>
+    <label class="f">Você é gestor ou responsável por uma franquia ou imobiliária?</label>
+    <div class="row" style="gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn primary" id="agSim" type="button">Sim, sou gestor</button><button class="btn ghost" id="agNao" type="button">Não sou gestor</button></div>`);
+  $('#agNao').onclick = () => openModal(`<h3>Quer participar ou indicar alguém?</h3><p>As indicações e o saldo de pontos são feitos pela página da agência participante.</p><div class="msg info">Peça ao corretor que te apresentou o programa o link da agência dele.</div>`);
+  $('#agSim').onclick = agencyForm;
+}
+
+function agencyForm(){
+  openModal(`<h3>Cadastrar minha agência</h3>
     <p class="hint">Analisamos o cadastro e liberamos o acesso pelo WhatsApp do responsável.</p>
-    <label class="f" for="agN">Nome da agência</label><input class="in" id="agN">
-    <label class="f" for="agC">Cidade</label><input class="in" id="agC">
+    <label class="f" for="agN">Nome da agência</label><input class="in" id="agN" placeholder="Ex.: REMAX Exemplo">
+    <label class="f" for="agB">Bairro</label><input class="in" id="agB" placeholder="Ex.: Cascadura">
+    <label class="f" for="agC">Cidade</label><input class="in" id="agC" placeholder="Ex.: Rio de Janeiro">
+    <label class="f" for="agU">UF</label><input class="in" id="agU" maxlength="2" placeholder="RJ" style="text-transform:uppercase">
+    <p class="mini" style="margin:6px 0 0">O bairro ajuda as pessoas a reconhecerem a agência, por exemplo "REMAX Influencer (Cascadura, Rio de Janeiro, RJ)".</p>
     <label class="f" for="agR">Responsável</label><input class="in" id="agR" autocomplete="name">
     <label class="f" for="agP">Celular do responsável (WhatsApp)</label><input class="in" id="agP" inputmode="tel" placeholder="(21) 99999-9999">
     <label class="f" for="agE">E-mail</label><input class="in" id="agE" type="email">
@@ -518,7 +545,7 @@ function agencyModal(){
   maskPhone($('#agP'));
   $('#agGo').onclick = async () => {
     $('#agGo').disabled = true;
-    const r = await api('/agencias/cadastro', { body:{ nome:$('#agN').value, cidade:$('#agC').value, responsavel:$('#agR').value, celular:$('#agP').value, email:$('#agE').value, aceite:$('#agOk').checked } });
+    const r = await api('/agencias/cadastro', { body:{ nome:$('#agN').value, bairro:$('#agB').value, cidade:$('#agC').value, uf:$('#agU').value.toUpperCase(), responsavel:$('#agR').value, celular:$('#agP').value, email:$('#agE').value, aceite:$('#agOk').checked } });
     $('#agGo').disabled = false;
     if (!r.ok) { $('#agMsg').innerHTML = `<div class="msg err">${esc(errMsg(r.erro))}</div>`; return; }
     openModal(`<h3>Cadastro enviado! 🚀</h3><p>Recebemos o cadastro da sua agência. Assim que for aprovado, o responsável recebe o aviso e o link para convidar os corretores:</p><div class="msg info" style="word-break:break-all">${esc(location.origin + location.pathname + '?agencia=' + r.slug)}</div>`);
@@ -583,7 +610,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#catSeg button'
 async function loadPublic(){
   pub = await api('/public?agencia=' + encodeURIComponent(agencySlug));
   if (!pub.ok) { if (agencySlug !== 'remax-influencer') { agencySlug='remax-influencer'; LS.set('tm_agencia', agencySlug); return loadPublic(); } return; }
-  if (routeAgency) $('#agLine').textContent = ' · ' + pub.agencia.nome;
+  await loadAgLabel();
+  if (routeAgency) $('#agLine').textContent = ' · ' + agLabel;
   $('#ctaWa').href = waLink('Oi, Maxia! Quero indicar alguém no TURBINA MAX.'); $('#ctaMx').href = waLink('Oi, Maxia! Quero participar do TURBINA MAX.'); if (!pub.agencia.whatsapp) $('#ctaMx').closest('section').classList.add('hidden');
   if (!pub.agencia.whatsapp) $('#ctaWa').classList.add('hidden');
   const ind = pub.indicacoes || [];
@@ -613,6 +641,10 @@ async function loadPublic(){
     $('#rankCard').classList.add('hidden'); $('#dealSec').classList.add('hidden');
     $('#agencyCard').classList.remove('hidden');
     const nt = $('#homeNote'); if (nt) nt.classList.remove('hidden');
+    // a home só explica o programa e recebe franquias: indicação, cadastro e MaxIA ficam nas páginas das agências
+    $('#ctaWa').classList.add('hidden'); $('#ctaRec').classList.add('hidden'); $('#ctaMx').closest('section').classList.add('hidden');
+    document.querySelectorAll('#landing [data-open="signup"]').forEach(b => b.classList.add('hidden'));
+    document.querySelectorAll('.homeOnly').forEach(el => el.classList.remove('hidden'));
   }
   renderCatalogo();
 }
