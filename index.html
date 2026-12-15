@@ -299,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <div class="prow"><div>Indicar um <b>comprador</b> que fecha a compra do imóvel</div><b class="v" id="refPts3">400 <small>pts</small></b></div>
         <div class="prow"><div>Indicar alguém que assina o contrato para <b>virar corretor associado</b></div><b class="v" id="refPts2">1.000 <small>pts</small></b></div>
         <div class="prow" id="dealRow"><div><b>Comprou ou vendeu um imóvel com a imobiliária?</b> Informe à MaxIA e a equipe confirma. Vale um brinde exclusivo.</div><b class="v" id="dealPts">400 <small>pts</small></b></div>
-        <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Comprei%2Fvendi%20im%C3%B3vel%20com%20voc%C3%AAs%20e%20quero%20meus%20pontos%20no%20TURBINA%20MAX.">Falar com a MaxIA</a><button class="btn ghost" data-open="signup">Quero participar</button></div>
+        <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn wa" id="ctaDeal" target="_blank" rel="noopener" href="https://wa.me/5521966266782?text=Oi%2C%20Maxia!%20Quero%20solicitar%20meus%20pontos%20no%20TURBINA%20MAX.">Falar com a MaxIA</a><button class="btn ghost" data-open="signup">Quero participar</button></div>
       </div>
       <div class="card" id="boxCorretores">
         <span class="aud brk">Corretores</span>
@@ -649,7 +649,7 @@ async function loadPublic(){
   const deal = ind.find(i => i.codigo === 'negocio_fechado');
   if (deal) $('#dealPts').innerHTML = `${fmt(deal.pontos)} <small>pts</small>`;
   if (!deal || !pub.agencia.whatsapp) $('#dealRow').classList.add('hidden');
-  else $('#ctaDeal').href = waLink('Oi, Maxia! Comprei/vendi imóvel com vocês e quero meus pontos no TURBINA MAX.');
+  else $('#ctaDeal').href = waLink('Oi, Maxia! Quero solicitar meus pontos no TURBINA MAX.');
   $('#pointsTable').innerHTML = (pub.acoes||[]).map((a,i) => `<tr class="${i>=5?'ptx hidden':''}"${/^Indicação de novo associado/.test(a.nome)?' style="background:var(--red-soft)"':''}><td>${/^Indicação de novo associado/.test(a.nome)?'⭐ ':''}${esc(a.nome)}${a.limite_mensal?` <span class="mini">(máx. ${a.limite_mensal} pts/mês)</span>`:''}${a.gestao?' <span class="mini">(definido pela gestão)</span>':''}</td><td class="r"><span class="pts">${fmt(a.pontos)} pts</span></td></tr>`).join('');
   { const extra = document.querySelectorAll('#pointsTable tr.ptx'); const mb = $('#ptMore'); mb.classList.toggle('hidden', !extra.length); mb.textContent = `Ver mais (${extra.length})`; mb.dataset.open = ''; mb.onclick = () => { const open = mb.dataset.open === '1'; extra.forEach(r => r.classList.toggle('hidden', open)); mb.dataset.open = open ? '' : '1'; mb.textContent = open ? `Ver mais (${extra.length})` : 'Ver menos'; }; }
   if (!genericHome) try { // ranking com nome e sobrenome (consulta pública só com nome, pontos e foto)
